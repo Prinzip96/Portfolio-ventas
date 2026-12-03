@@ -1,4 +1,4 @@
-# Jaime Sánchez · Estudio Jota
+# Estudio Jota · Jaime Sánchez
 
 > Diseñador web freelance en Málaga (España). Hago webs a medida para negocios
 > locales de toda España: restaurantes, inmobiliarias, comercios y servicios.
@@ -7,13 +7,14 @@
 
 ## Servicios
 - [Diseño web en Málaga](https://www.estudiojota.es/diseno-web-malaga): webs para negocios locales
+- [Diseño web en Torremolinos y la Costa del Sol](https://www.estudiojota.es/diseno-web-torremolinos)
 - Packs (desde 250 € + IVA): escaparate, web de negocio, reservas / tienda (https://www.estudiojota.es/diseno-web-malaga#packs)
 - Contenido con IA e integraciones (https://www.estudiojota.es/#a-medida)
 
 ## Trabajos
 - [Listado de trabajos](https://www.estudiojota.es/trabajos)
 - [Caso Mona Real Estate](https://www.estudiojota.es/trabajos/mona-real-estate): inmobiliaria, WordPress, plugin a medida
-- [Caso KW Solutions](https://www.estudiojota.es/trabajos/kw-solutions): web corporativa WordPress editable
+- [Caso KW Solutions](https://www.estudiojota.es/trabajos/kw-solutions): web corporativa WordPress, trabajo en el grupo (etapa Top Digital)
 
 ## Blog
 - [¿Necesito web si ya tengo Instagram?](https://www.estudiojota.es/blog/necesito-web-si-tengo-instagram)
@@ -25,4 +26,4 @@
 - Email: hola@estudiojota.es
 - Instagram: https://www.instagram.com/estudiojotaweb/
 - LinkedIn: https://www.linkedin.com/in/jaime-sanchez-2835342b7/
-- Zona: Málaga, en remoto para toda España
+- Zona: Torremolinos y Málaga, en remoto para toda España

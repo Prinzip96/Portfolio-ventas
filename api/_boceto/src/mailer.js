@@ -32,7 +32,7 @@ function layout(title, body, foot) {
 <body style="margin:0;background:${K.bg};font-family:${SANS};color:${K.fg}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${K.bg};padding:28px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px">
-<tr><td style="padding:4px 4px 22px"><a href="${esc(C.ESTUDIO_WEB)}" style="color:${K.fg};text-decoration:none;font-family:${SERIF};font-size:26px;letter-spacing:-.2px">Jaime<sup style="font-size:12px">®</sup></a></td></tr>
+<tr><td style="padding:4px 4px 22px"><a href="${esc(C.ESTUDIO_WEB)}" style="color:${K.fg};text-decoration:none;font-family:${SERIF};font-size:26px;letter-spacing:-.2px">Estudio Jota</a></td></tr>
 <tr><td style="background:${K.soft};border:1px solid ${K.line};border-radius:16px;padding:32px 28px 12px;font-size:16px;line-height:1.6">${body}</td></tr>
 <tr><td style="padding:20px 4px 8px;font-size:12px;line-height:1.6;color:${K.mut}">${foot}</td></tr>
 </table></td></tr></table></body></html>`;

@@ -626,3 +626,20 @@ body.chat-open {
     line-height: 1.3;
   }
 }
+
+/* El aviso no debe tapar la pletina 3D ni la primera captura de trabajos */
+body.has-cookie-bar .orbit-plate {
+  bottom: calc(var(--cookie-clearance, 88px) + 12px);
+}
+body.has-cookie-bar .orbit-cta,
+body.has-cookie-bar .orbit-hint {
+  bottom: calc(var(--cookie-clearance, 88px) + 16px);
+}
+@media (max-width: 1000px) {
+  html.j-flat body.has-cookie-bar .jstage-wrap {
+    padding-bottom: var(--cookie-clearance, 72px);
+  }
+  html.j-flat body.has-cookie-bar .works-flat {
+    padding-bottom: calc(56px + var(--cookie-clearance, 72px));
+  }
+}

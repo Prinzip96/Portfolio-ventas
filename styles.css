@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Jaime® — Portfolio creativo
+   Estudio Jota — Web de venta
    ========================================================================== */
 
 :root {
@@ -177,6 +177,20 @@ sup {
   letter-spacing: -0.01em;
 }
 
+.nav-logo,
+.legal-brand,
+.footer-name {
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .nav-logo,
+  .legal-brand {
+    font-size: clamp(15px, 4.4vw, 20px);
+    letter-spacing: -0.03em;
+  }
+}
+
 .nav-links {
   position: absolute;
   left: 50%;
@@ -244,6 +258,7 @@ sup {
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
+  text-decoration: none;
   transition: background 0.3s ease, transform 0.3s var(--ease);
 }
 
@@ -3627,3 +3642,6 @@ body.chat-open {
     font-size: 18pt;
   }
 }
+
+.talk-float { text-decoration: none; color: inherit; }
+.link-lime { text-decoration: none; }

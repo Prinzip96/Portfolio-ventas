@@ -31,7 +31,7 @@ Canonical, OG, sitemap y robots ya apuntan a `https://www.estudiojota.es`.
 - `/privacidad`
 - `/cookies`
 
-Banner de cookies + captcha matemático en el formulario (además de honeypot). FormSubmit sigue con `_captcha: false` porque el anti-bot lo hacemos nosotros.
+Banner de cookies + captcha matemático en el formulario (además de honeypot). El envío va por Resend; el anti-bot (captcha y honeypot) lo hacemos nosotros.
 
 ## Indexar en Google
 

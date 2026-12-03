@@ -69,8 +69,8 @@ html.j-flat .jstage .hero { position: relative; min-height: 100svh; }
 .orbit-plate .case-index { font-size: 12px; color: var(--accent); letter-spacing: .08em; }
 .orbit-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .orbit-plate .case-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.6vw, 38px); line-height: 1; letter-spacing: -.01em; }
-.orbit-plate .case-tags { font-size: 13px; color: var(--muted); }
-.orbit-plate .case-year { font-size: 13px; color: var(--muted); }
+.orbit-plate .case-tags { font-size: 13px; color: rgba(244, 242, 238, 0.84); }
+.orbit-plate .case-year { font-size: 13px; color: rgba(244, 242, 238, 0.84); }
 .orbit-go { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: var(--accent); color: #0a0a0a; font-size: 13px; font-weight: 500; white-space: nowrap; }
 .orbit-go .arr { transition: transform .4s var(--ease); }
 .orbit-plate:hover .orbit-go .arr { transform: translateX(4px); }

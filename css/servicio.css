@@ -58,7 +58,10 @@
   padding-top: 16px; padding-bottom: 16px;
   border-bottom-color: rgba(244, 242, 238, 0.08);
 }
-.sv-logo { font-family: var(--serif); font-size: 22px; letter-spacing: -0.01em; }
+.sv-logo { font-family: var(--serif); font-size: 22px; letter-spacing: -0.01em; text-decoration: none; }
+@media (max-width: 760px) {
+  .sv-logo { font-size: clamp(15px, 4.4vw, 20px); letter-spacing: -0.03em; }
+}
 .sv-logo sup { font-size: 0.45em; }
 .sv-links {
   position: absolute; left: 50%; transform: translateX(-50%);
@@ -650,3 +653,41 @@ body.nav-open { overflow: hidden; }
   .sv-ticker-track { animation: none; }
   .scribble path { stroke-dashoffset: 0; }
 }
+
+.sv-simple-list {
+  display: grid;
+  gap: 28px;
+  max-width: 720px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+.sv-simple-list li {
+  counter-increment: paso;
+  padding-left: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(244, 242, 238, 0.74);
+}
+.sv-simple-list li::before {
+  content: counter(paso, decimal-leading-zero);
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--accent);
+}
+.sv-simple-list strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.sv-lead a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(188, 255, 77, 0.4); }
+.sv-lead a:hover { border-bottom-color: var(--accent); }
+.sv-cta a[href^="mailto"] { color: var(--muted); }

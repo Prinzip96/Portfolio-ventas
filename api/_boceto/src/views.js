@@ -10,7 +10,7 @@ const fecha = (iso, opts) => new Date(iso).toLocaleString('es-ES', { timeZone: '
 
 function nav() {
   return `<header class="nav" id="nav">
-  <a class="nav-logo" href="${esc(W)}/">Jaime<sup>®</sup></a>
+  <a class="nav-logo" href="${esc(W)}/">Estudio Jota</a>
   <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
     <a href="${esc(W)}/trabajos">Trabajos</a>
     <a href="${esc(W)}/#como-funciona">Cómo funciona</a>
@@ -28,7 +28,7 @@ function nav() {
 }
 function footer() {
   return `<footer class="footer">
-  <div class="footer-brand"><p class="footer-name">Jaime<sup>®</sup></p><p class="footer-tag">${esc(C.ESTUDIO_TITULAR)} · ${esc(C.ESTUDIO_NOMBRE)} · Diseño web para negocios locales · Málaga</p></div>
+  <div class="footer-brand"><p class="footer-name">Estudio Jota</p><p class="footer-tag">${esc(C.ESTUDIO_TITULAR)} · ${esc(C.ESTUDIO_NOMBRE)} · Diseño web para negocios locales · Málaga</p></div>
   <div class="footer-col"><span class="footer-label">Menú</span><a href="${esc(W)}/trabajos">Trabajos</a><a href="${esc(W)}/#como-funciona">Cómo funciona</a><a href="${esc(W)}/diseno-web-malaga">Diseño web en Málaga</a><a href="${B}/">Pide tu boceto</a></div>
   <div class="footer-col"><span class="footer-label">Contacto</span><a href="mailto:${esc(C.CONTACTO_EMAIL)}">${esc(C.CONTACTO_EMAIL)}</a><a href="https://www.instagram.com/estudiojotaweb/" target="_blank" rel="noopener">Instagram ↗</a></div>
   <div class="footer-col"><span class="footer-label">Legal</span><a href="${esc(W)}/aviso-legal">Aviso legal</a><a href="${B}/privacidad">Privacidad</a></div>
@@ -52,7 +52,7 @@ function boceto(b) {
   const d = isHtml ? `<iframe class="view-frame" src="${f}/${esc(pub.escritorio)}" title="Boceto de ${esc(b.negocio.nombre)}" loading="eager"></iframe>` : `<img src="${f}/${esc(pub.escritorio)}" alt="Boceto de ${esc(b.negocio.nombre)} en escritorio">`;
   const m = isHtml ? `<iframe class="view-frame" src="${f}/${esc(pub.escritorio)}" title="Boceto en móvil" loading="lazy"></iframe>` : pub.movil ? `<img src="${f}/${esc(pub.movil)}" alt="Boceto de ${esc(b.negocio.nombre)} en móvil">` : '';
   const first = b.contacto.nombre.split(' ')[0];
-  return page({ title: `Boceto · ${b.negocio.nombre} · Jaime®`, noindex: true, body: `<main class="view">
+  return page({ title: `Boceto · ${b.negocio.nombre} · Estudio Jota`, noindex: true, body: `<main class="view">
 <div class="view-head">
   <div><span class="label lime">Tu boceto, hecho a mano</span><h1 class="section-title">${esc(b.negocio.nombre)}</h1></div>
   ${m ? `<div class="seg" role="tablist" aria-label="Ver en"><button class="on" data-v="d" role="tab" aria-selected="true">Escritorio</button><button data-v="m" role="tab" aria-selected="false">Móvil</button></div>` : ''}
@@ -157,7 +157,7 @@ document.addEventListener('keydown',e=>{
 }
 
 function privacidad() {
-  return page({ title: 'Privacidad del boceto · Jaime®', body: `<main class="legal"><span class="label">Legal</span><h1 class="section-title">Privacidad del <em>boceto</em></h1>
+  return page({ title: 'Privacidad del boceto · Estudio Jota', body: `<main class="legal"><span class="label">Legal</span><h1 class="section-title">Privacidad del <em>boceto</em></h1>
 <p><b>Quién:</b> ${esc(C.ESTUDIO_TITULAR)} (${esc(C.ESTUDIO_NOMBRE)}). Contacto: <a href="mailto:${esc(C.CONTACTO_EMAIL)}">${esc(C.CONTACTO_EMAIL)}</a>.</p>
 <p><b>Qué datos:</b> tu nombre, tu correo, tu teléfono si lo pones, lo que me cuentas de tu negocio y las imágenes que subas (logo y fotos).</p>
 <p><b>Para qué:</b> prepararte el boceto, mandártelo y contestarte. Nada más. No se los paso a nadie ni uso tus fotos para otra cosa.</p>
@@ -190,7 +190,7 @@ function notFound(t, s) {
 const A = `${B}/admin`;
 function adminPage(title, body) {
   return `${head(title + ' · Panel', true)}<body class="plain admin"><div class="grain" aria-hidden="true"></div>
-<header class="nav"><a class="nav-logo" href="${A}/briefs"><span>Jaime<sup>®</sup></span> <span class="nav-sub">Panel de briefs</span></a>
+<header class="nav"><a class="nav-logo" href="${A}/briefs"><span>Estudio Jota</span> <span class="nav-sub">Panel de briefs</span></a>
 <nav class="nav-links"><a href="${A}/briefs">Briefs</a><a href="${B}/" target="_blank">Formulario ↗</a></nav>
 <span class="nav-priv">Privado</span></header>${body}</body></html>`;
 }

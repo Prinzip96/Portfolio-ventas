@@ -19,7 +19,7 @@
     try { if (o) sessionStorage.setItem('boceto:o', o); return o || sessionStorage.getItem('boceto:o') || ''; } catch (e) { return o; }
   })();
   // Pack seleccionado (?pack=escaparate|negocio|reservas|tienda). Se muestra como chip y viaja con el brief.
-  const PACK = (() => {
+  let PACK = (() => {
     const q = new URLSearchParams(location.search);
     const p = (q.get('pack') || '').toLowerCase();
     const valid = ['escaparate', 'negocio', 'reservas', 'tienda'];
@@ -411,6 +411,7 @@
     }
     if (packRemove) {
       packRemove.addEventListener('click', () => {
+        PACK = ''; // Limpiar pack del payload
         if (packChip) packChip.hidden = true;
         // Actualizar URL sin el parámetro pack
         const url = new URL(location.href);

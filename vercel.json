@@ -18,6 +18,16 @@
   ],
   "redirects": [
     {
+      "source": "/diseno-web-torremolinos",
+      "destination": "/diseno-web-malaga",
+      "permanent": true
+    },
+    {
+      "source": "/diseno-web-torremolinos/",
+      "destination": "/diseno-web-malaga",
+      "permanent": true
+    },
+    {
       "source": "/web-para-restaurantes",
       "destination": "/diseno-web-malaga",
       "permanent": true

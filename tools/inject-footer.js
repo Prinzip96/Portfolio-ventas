@@ -44,7 +44,7 @@ for (const file of walk(root)) {
   if (next !== html) {
     fs.writeFileSync(file, next);
     n += 1;
-    console.log("inyectado →", path.relative(root, file));
+    console.log("inyectado:", path.relative(root, file));
   }
 }
 

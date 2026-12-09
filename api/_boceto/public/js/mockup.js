@@ -183,7 +183,7 @@
     const rect = (x, y, w, h, fill, r, extra) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(r || 0, h / 2, w / 2)}" fill="${fill}"${extra || ''}/>`;
     // Pixel art en rects (sin símbolos de texto): `mapa` son filas de '#'/'.', `s` el lado del píxel.
     const pix = (x, y, s, fill, mapa) => '<g shape-rendering="crispEdges" fill="' + fill + '">' + mapa.map((fila, j) => [...fila].map((c, i) => c === '#' ? '<rect x="' + (x + i * s) + '" y="' + (y + j * s) + '" width="' + s + '" height="' + s + '"/>' : '').join('')).join('') + '</g>';
-    const PIX_ESTRELLA = ['...#...', '..###..', '#######', '.#####.', '.#####.', '##...##', '#.....#'];
+    const PIX_ESTRELLA = ['....#....', '....#....', '...###...', '#########', '.#######.', '..#####..', '..##.##..', '.##...##.', '.#.....#.'];
     const PIX_CHEVRON = ['#..', '.#.', '..#', '.#.', '#..'];
     const text = (x, y, s, o) => {
       o = o || {};
@@ -599,7 +599,7 @@
           out.push(rect(x, y2, w, 88, T.principal, 10));
           out.push(text(x + 20, y2 + 32, 'Tus puntos', { size: 14, fill: T.onP, weight: F.bb }));
           out.push(text(x + 20, y2 + 64, '1,240', { head: true, size: 32, fill: T.onP }));
-          out.push(pix(x + w - 20 - 28, y2 + 42, 4, T.acento, PIX_ESTRELLA));
+          out.push(pix(x + w - 20 - 27, y2 + 42, 3, T.acento, PIX_ESTRELLA));
           const items = ['10% en tu próximo pedido', 'Envío gratis', 'Regalo sorpresa'];
           items.forEach((it, i) => {
             const ry = y2 + 104 + i * 44;

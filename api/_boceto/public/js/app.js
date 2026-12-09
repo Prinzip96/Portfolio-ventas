@@ -18,6 +18,13 @@
     const o = (q.get('o') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
     try { if (o) sessionStorage.setItem('boceto:o', o); return o || sessionStorage.getItem('boceto:o') || ''; } catch (e) { return o; }
   })();
+  // Pack seleccionado (?pack=escaparate|negocio|reservas|tienda). Se muestra como chip y viaja con el brief.
+  const PACK = (() => {
+    const q = new URLSearchParams(location.search);
+    const p = (q.get('pack') || '').toLowerCase();
+    const valid = ['escaparate', 'negocio', 'reservas', 'tienda'];
+    return valid.includes(p) ? p : '';
+  })();
   const NOTES = { 1: 'tus colores, aquí ↓', 2: 'tu nombre, arriba ↓', 3: '← así, más o menos', 4: 'tus secciones ↓', 5: 'tus fotos, en el boceto final', 6: 'el de verdad lo hago a mano' };
 
   const DEF = { tipo: 'wordpress', nombre: '', sector: '', ciudad: '', enlace: '', paleta: 'mar', colores: { principal: '#0f4c5c', acento: '#f28c38', fondo: 'claro' }, fuente: 'moderna', estilo: 'limpio', ambiente: [], referencias: '', secciones: ['servicios', 'reservas', 'galeria', 'contacto'], otras: '', objetivos: [], detalle: '' };
@@ -345,7 +352,7 @@
     if (bad) { bad.focus(); return; }
     sending = true;
     const btn = $('#send'); btn.disabled = true; label('Enviando…');
-    const datos = { brief: st, contacto, privacidad: true, web: form.web.value, origen: ORIGEN };
+    const datos = { brief: st, contacto, privacidad: true, web: form.web.value, origen: ORIGEN, pack: PACK || undefined };
     const hasFiles = !!(files.logo || files.fotos.length);
     const progreso = p => { if (hasFiles) label(p < 1 ? `Subiendo imágenes… ${Math.round(p * 100)} %` : 'Enviando…'); };
     let fd = null;
@@ -391,6 +398,27 @@
     c.style.setProperty('--px', ((e.clientX - r.left) / r.width) * 100 + '%');
     c.style.setProperty('--py', ((e.clientY - r.top) / r.height) * 100 + '%');
   });
+
+  // Mostrar chip de pack si existe
+  if (PACK) {
+    const packChip = $('#packChip');
+    const packValue = $('#packValue');
+    const packRemove = $('#packRemove');
+    const packLabels = { escaparate: 'Escaparate', negocio: 'Web de negocio', reservas: 'Reservas', tienda: 'Tienda' };
+    if (packChip && packValue) {
+      packValue.textContent = packLabels[PACK] || PACK;
+      packChip.hidden = false;
+    }
+    if (packRemove) {
+      packRemove.addEventListener('click', () => {
+        if (packChip) packChip.hidden = true;
+        // Actualizar URL sin el parámetro pack
+        const url = new URL(location.href);
+        url.searchParams.delete('pack');
+        history.replaceState({}, '', url);
+      });
+    }
+  }
 
   syncControls(); drawFiles(); draw(); go(1); if (small()) setDevice('mobile');
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

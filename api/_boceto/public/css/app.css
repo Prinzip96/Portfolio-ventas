@@ -654,3 +654,38 @@ a.u:hover{color:var(--accent);border-color:var(--accent)}
   .footer{padding-bottom:calc(32px + var(--foot-h) + var(--kb,0px))}
   body.nav-open .panel-foot{visibility:hidden;pointer-events:none}
 }
+/* Pack chip */
+.pack-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(188,255,77,0.12);
+  border:1px solid rgba(188,255,77,0.3);
+  border-radius:8px;
+  padding:8px 12px;
+  margin:16px 0;
+  font-size:14px;
+  color:#f4f2ee;
+}
+.pack-chip-label{
+  font-weight:500;
+  opacity:0.8;
+}
+.pack-chip-value{
+  font-weight:600;
+  color:#bcff4d;
+}
+.pack-chip-remove{
+  background:transparent;
+  border:none;
+  color:#f4f2ee;
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+  padding:0 4px;
+  opacity:0.6;
+  transition:opacity 0.2s;
+}
+.pack-chip-remove:hover{
+  opacity:1;
+}

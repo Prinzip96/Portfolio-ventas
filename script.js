@@ -335,17 +335,29 @@
       localStorage.setItem(COOKIE_KEY, "1");
     } catch (_) {}
     setCookieBar(false);
+    // Re-evaluar sticky bar después de cerrar cookies
+    if (typeof updateStickyCta === "function") setTimeout(updateStickyCta, 100);
   });
 
   /* ——— Sticky CTA bar (mobile only) ——— */
   const stickyCta = document.getElementById("stickyCta");
-  if (stickyCta && heroEl && window.innerWidth < 768) {
-    scrollTasks.push(() => {
-      const heroVisible = heroEl.getBoundingClientRect().bottom > 100;
-      const cookieVisible = !cookieBar?.hidden;
-      const shouldShow = !heroVisible && !cookieVisible;
-      stickyCta.hidden = !shouldShow;
-      document.body.classList.toggle("has-sticky-cta", shouldShow);
-    });
+  const finalCta = document.getElementById("contacto");
+  const updateStickyCta = () => {
+    if (!stickyCta || window.innerWidth >= 768) {
+      if (stickyCta) stickyCta.hidden = true;
+      document.body.classList.remove("has-sticky-cta");
+      return;
+    }
+    const heroVisible = heroEl ? heroEl.getBoundingClientRect().bottom > 100 : false;
+    const cookieVisible = cookieBar ? !cookieBar.hidden : false;
+    const finalVisible = finalCta ? finalCta.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
+    const shouldShow = !heroVisible && !cookieVisible && !finalVisible;
+    stickyCta.hidden = !shouldShow;
+    document.body.classList.toggle("has-sticky-cta", shouldShow);
+  };
+  if (stickyCta) {
+    scrollTasks.push(updateStickyCta);
+    window.addEventListener("resize", updateStickyCta, { passive: true });
+    window.addEventListener("orientationchange", () => setTimeout(updateStickyCta, 100));
   }
 })();

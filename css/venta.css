@@ -305,6 +305,22 @@ body.has-sticky-cta {
   text-decoration: none;
   color: inherit;
 }
+.pack-btns-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+.pack-btns-dual .pack-btn {
+  font-size: 15px;
+  padding: 14px 20px;
+}
+@media (max-width: 640px) {
+  .pack-btns-dual {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
 
 /* captura de pantalla */
 html.cap .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }

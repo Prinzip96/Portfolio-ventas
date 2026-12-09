@@ -30,6 +30,9 @@
 <link rel="stylesheet" href="__BASE__/css/app.css?v=__V__">
 </head>
 <body class="builder">
+<!-- Pixel art icons -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs><symbol id="icon-arrow-right" viewBox="0 0 12 12"><g shape-rendering="crispEdges"><rect x="8" y="5" width="1" height="2"/><rect x="7" y="4" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="1" y="5" width="6" height="2"/></g></symbol></defs></svg>
+
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
 
@@ -41,10 +44,12 @@
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
     <span></span><span></span>
   </button>
-  <a class="nav-cta" href="mailto:__CONTACTO__">Escríbeme <span class="arr">→</span></a>
+  <a class="nav-cta" href="mailto:__CONTACTO__">Escríbeme <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></a>
 </header>
 
 <main class="app" id="app">
+    <!-- Pixel art icons -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs><symbol id="icon-arrow-right" viewBox="0 0 12 12"><g shape-rendering="crispEdges"><rect x="8" y="5" width="1" height="2"/><rect x="7" y="4" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="1" y="5" width="6" height="2"/></g></symbol><symbol id="icon-arrow-left" viewBox="0 0 12 12"><g shape-rendering="crispEdges"><rect x="3" y="5" width="1" height="2"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="5" y="5" width="6" height="2"/></g></symbol><symbol id="icon-arrow-down" viewBox="0 0 12 12"><g shape-rendering="crispEdges"><rect x="5" y="8" width="2" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="5" y="1" width="2" height="6"/></g></symbol></defs></svg>
   <section class="stage" id="stage" aria-label="Muestra rápida de colores y estilo">
     <div class="stage-bar">
       <span class="status">Muestra rápida</span>
@@ -64,14 +69,14 @@
         <div class="scroll" id="pm" tabindex="0" aria-label="Muestra en móvil"></div>
       </div>
       <span class="tag-boceto" aria-hidden="true">Muestra</span>
-      <span class="note" id="note" aria-hidden="true">tus colores, aquí ↓</span>
+      <span class="note" id="note" aria-hidden="true">tus colores, aquí <span class="icon"><svg><use href="#icon-arrow-down"/></svg></span></span>
     </div>
     <p class="stage-note"><b>Es solo una muestra</b> con tus colores y tu estilo. Tu boceto de verdad lo diseño yo, a mano, y te llega __PLAZO__.</p>
   </section>
 
   <section class="panel" id="panel">
     <div class="panel-top">
-      <button type="button" class="prev" id="back">← Atrás</button>
+      <button type="button" class="prev" id="back"><span class="icon"><svg><use href="#icon-arrow-left"/></svg></span> Atrás</button>
       <span class="count" id="stepCount" aria-live="polite">01 / 06</span>
     </div>
     <div class="hair"><span id="hair"></span></div>
@@ -186,7 +191,7 @@
         <p class="err" id="err-privacidad"></p>
         <p class="legal-note">Responsable: Jaime Sánchez (Estudio Jota). Uso tus datos y tus imágenes solo para prepararte el boceto y contestarte. No se los paso a nadie y puedes pedirme que los borre cuando quieras.</p>
         <p class="err" id="err-general" role="alert"></p>
-        <button class="btn-lime btn-big" type="submit" id="send"><span>Pedir mi boceto</span><span class="arr">→</span></button>
+        <button class="btn-lime btn-big" type="submit" id="send"><span>Pedir mi boceto</span><span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></button>
       </div>
     </form>
 
@@ -195,11 +200,11 @@
       <h2 class="q">Te preparo tu boceto <em>a mano</em>.</h2>
       <p class="sum">Me ha llegado todo. Lo diseño yo y te lo mando a <b id="doneEmail"></b> __PLAZO__.</p>
       <p class="sub">Si se te ocurre algo más, escríbeme a <a class="u" href="mailto:__CONTACTO__">__CONTACTO__</a>.</p>
-      <div class="done-actions"><a class="btn-lime" href="__WEB__/trabajos">Mientras, mira mis trabajos <span class="arr">→</span></a><button class="btn-line" type="button" id="again">Pedir otro <span class="arr">↺</span></button></div>
+      <div class="done-actions"><a class="btn-lime" href="__WEB__/trabajos">Mientras, mira mis trabajos <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></a><button class="btn-line" type="button" id="again">Pedir otro <span class="arr"><span class="icon" style="display:inline-block;transform:rotate(270deg)"><svg><use href="#icon-arrow-right"/></svg></span></span></button></div>
     </div>
 
     <div class="panel-foot" id="nav-steps">
-      <button type="button" class="btn-lime" id="next"><span id="nextLabel">Siguiente</span><span class="arr">→</span></button>
+      <button type="button" class="btn-lime" id="next"><span id="nextLabel">Siguiente</span><span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></button>
     </div>
   </section>
 </main>

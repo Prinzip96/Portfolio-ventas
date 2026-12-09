@@ -200,10 +200,65 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
       <span></span><span></span>
     </button>
-    <a class="nav-cta nav-mail" href="/boceto?o=web">Boceto gratis <span class="arr">→</span></a>
+    <a class="nav-cta nav-mail" href="/boceto?o=web">Boceto gratis <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></a>
   </header>
 
   <main>
+    <!-- Pixel art icons -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+      <defs>
+        <symbol id="icon-clock" viewBox="0 0 12 12">
+          <g shape-rendering="crispEdges">
+            <rect x="3" y="1" width="6" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/>
+            <rect x="1" y="3" width="1" height="6"/><rect x="10" y="3" width="1" height="6"/><rect x="2" y="9" width="1" height="1"/>
+            <rect x="9" y="9" width="1" height="1"/><rect x="3" y="10" width="6" height="1"/><rect x="6" y="4" width="1" height="3"/>
+            <rect x="7" y="6" width="2" height="1"/>
+          </g>
+        </symbol>
+        <symbol id="icon-coins" viewBox="0 0 12 12">
+          <g shape-rendering="crispEdges">
+            <rect x="2" y="2" width="5" height="1"/><rect x="1" y="3" width="1" height="3"/><rect x="7" y="3" width="1" height="3"/>
+            <rect x="2" y="6" width="5" height="1"/><rect x="5" y="4" width="6" height="1"/><rect x="4" y="5" width="1" height="3"/>
+            <rect x="11" y="5" width="1" height="3"/><rect x="5" y="8" width="6" height="1"/>
+          </g>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 12 12">
+          <g shape-rendering="crispEdges">
+            <rect x="9" y="2" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/>
+            <rect x="4" y="7" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/>
+            <rect x="3" y="6" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/>
+          </g>
+        </symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 12 12">
+          <g shape-rendering="crispEdges">
+            <rect x="8" y="5" width="1" height="2"/><rect x="7" y="4" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/>
+            <rect x="6" y="3" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="1" y="5" width="6" height="2"/>
+          </g>
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 12 12">
+          <g shape-rendering="crispEdges">
+            <rect x="2" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/>
+            <rect x="8" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/>
+            <rect x="5" y="5" width="2" height="2"/><rect x="4" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/>
+            <rect x="3" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/>
+            <rect x="9" y="9" width="1" height="1"/>
+          </g>
+        </symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 12 12">
+          <g shape-rendering="crispEdges">
+            <rect x="3" y="5" width="1" height="2"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/>
+            <rect x="5" y="3" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="5" y="5" width="6" height="2"/>
+          </g>
+        </symbol>
+        <symbol id="icon-arrow-down" viewBox="0 0 12 12">
+          <g shape-rendering="crispEdges">
+            <rect x="5" y="8" width="2" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/>
+            <rect x="3" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="5" y="1" width="2" height="6"/>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    
     <!-- Escenario fijo: J06 cromada con destello + anillo 3D de trabajos -->
     <div class="jstage-wrap" id="jstageWrap">
       <div class="jstage" id="stage">
@@ -232,10 +287,10 @@
             </div>
             <div class="hero-actions">
               <button class="hero-talk talk" type="button" data-boceto>
-                <span>Pídeme tu boceto gratis</span><span class="arr">→</span>
+                <span>Pídeme tu boceto gratis</span><span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span>
               </button>
               <button class="hero-scroll" id="scrollBtn" type="button">
-                <span>Ver webs que he hecho</span><span class="arr">↓</span>
+                <span>Ver webs que he hecho</span><span class="arr icon"><svg><use href="#icon-arrow-down"/></svg></span>
               </button>
             </div>
           </div>
@@ -253,10 +308,10 @@
             <span class="case-index" id="oindex">01</span>
             <span class="orbit-name"><span class="case-name" id="oname">Mona Real Estate</span><span class="case-tags" id="otags">Inmobiliaria · WordPress · Plugin a medida</span></span>
             <span class="case-year" id="oyear">2026</span>
-            <span class="orbit-go" id="ogo">Ver caso <span class="arr">→</span></span>
+            <span class="orbit-go" id="ogo">Ver caso <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></span>
           </a>
           <p class="orbit-cta">¿Quieres ver cómo quedaría la tuya?
-            <button type="button" data-boceto class="link-like">Pídeme tu boceto gratis <span class="arr">→</span></button></p>
+            <button type="button" data-boceto class="link-like">Pídeme tu boceto gratis <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></button></p>
         </div>
         <noscript>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; max-width: 1200px; margin: 2rem auto;">
@@ -292,7 +347,7 @@
               <span class="k">01 · Mi trabajo · Inmobiliaria · 2026</span>
               <h3>Mona Real Estate</h3>
               <p>Web inmobiliaria que he diseñado y desarrollado en mi trabajo, dentro de un proyecto de Kit Digital, con un plugin para que suban ellos mismos los inmuebles.</p>
-              <span class="go">Ver caso →</span>
+              <span class="go">Ver caso <span class="icon"><svg><use href="#icon-arrow-right"/></svg></span></span>
             </div>
           </a>
           <a class="works-flat-card" href="/trabajos/kw-solutions">
@@ -304,7 +359,7 @@
               <span class="k">02 · Mi trabajo · Corporativa · 2026</span>
               <h3>KW Solutions</h3>
               <p>Web que he diseñado y desarrollado en mi trabajo para KW Solutions, empresa de eficiencia energética del Grupo TOPdigital, editable sin depender de un desarrollador.</p>
-              <span class="go">Ver caso →</span>
+              <span class="go">Ver caso <span class="icon"><svg><use href="#icon-arrow-right"/></svg></span></span>
             </div>
           </a>
           <a class="works-flat-card" href="/trabajos/fleetcentinel">
@@ -316,7 +371,7 @@
               <span class="k">03 · Mi trabajo · Software de flotas</span>
               <h3>FleetCentinel</h3>
               <p>Web que he diseñado y desarrollado en mi trabajo para FleetCentinel, software de gestión de flotas de TDconsulting, empresa del Grupo TOPdigital.</p>
-              <span class="go">Ver caso →</span>
+              <span class="go">Ver caso <span class="icon"><svg><use href="#icon-arrow-right"/></svg></span></span>
             </div>
           </a>
           <a class="works-flat-card" href="/trabajos/jose-moro">
@@ -328,7 +383,7 @@
               <span class="k">04 · Mi trabajo · Web personal</span>
               <h3>José Moro</h3>
               <p>Web personal que he diseñado y desarrollado en mi trabajo para el bodeguero José Moro: biografía, conferencias y catas privadas.</p>
-              <span class="go">Ver caso →</span>
+              <span class="go">Ver caso <span class="icon"><svg><use href="#icon-arrow-right"/></svg></span></span>
             </div>
           </a>
           <a class="works-flat-card" href="/trabajos/world-spanish-guitar">
@@ -340,11 +395,11 @@
               <span class="k">05 · Mi trabajo · Fundación cultural</span>
               <h3>World Spanish Guitar</h3>
               <p>Web que he diseñado y desarrollado en mi trabajo para la World Spanish Guitar Foundation, que promueve y difunde la guitarra española desde Málaga.</p>
-              <span class="go">Ver caso →</span>
+              <span class="go">Ver caso <span class="icon"><svg><use href="#icon-arrow-right"/></svg></span></span>
             </div>
           </a>
         </div>
-        <p class="works-flat-more"><a href="/trabajos">Ver todos los trabajos →</a></p>
+        <p class="works-flat-more"><a href="/trabajos">Ver todos los trabajos <span class="icon"><svg><use href="#icon-arrow-right"/></svg></span></a></p>
       </section>
     </div>
 
@@ -352,15 +407,15 @@
     <div class="trust-strip">
       <div class="trust-items">
         <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true">⏱️</span>
+          <span class="trust-icon icon" aria-hidden="true"><svg><use href="#icon-clock"/></svg></span>
           <span class="trust-text">Boceto gratis en menos de 48 h</span>
         </div>
         <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true">💰</span>
+          <span class="trust-icon icon" aria-hidden="true"><svg><use href="#icon-coins"/></svg></span>
           <span class="trust-text">Precio cerrado (sin adelantos)</span>
         </div>
         <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true">✓</span>
+          <span class="trust-icon icon" aria-hidden="true"><svg><use href="#icon-check"/></svg></span>
           <span class="trust-text">Si no te convence, no pagas nada</span>
         </div>
       </div>
@@ -396,7 +451,7 @@
         </article>
       </div>
       <div class="vrow">
-        <button class="btn-lime" type="button" data-boceto>Empezar por el boceto <span class="arr">→</span></button>
+        <button class="btn-lime" type="button" data-boceto>Empezar por el boceto <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></button>
       </div>
     </section>
 
@@ -418,7 +473,7 @@
             <li>Mapa y horario</li>
             <li>Publicación con tu dominio</li>
           </ul>
-          <a class="pack-btn" href="/boceto?o=web&pack=escaparate">Pídeme el boceto <span class="arr">→</span></a>
+          <a class="pack-btn" href="/boceto?o=web&pack=escaparate">Pídeme el boceto <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></a>
         </article>
         <article class="pack is-top reveal reveal-delay-1">
           <span class="pack-badge">Recomendado</span>
@@ -432,7 +487,7 @@
             <li>Formulario que llega a tu correo</li>
             <li>SEO básico para salir en Google con tu ciudad</li>
           </ul>
-          <a class="pack-btn" href="/boceto?o=web&pack=negocio">Pídeme el boceto <span class="arr">→</span></a>
+          <a class="pack-btn" href="/boceto?o=web&pack=negocio">Pídeme el boceto <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></a>
         </article>
         <article class="pack reveal reveal-delay-2">
           <h3 class="pack-name">Reservas <span class="pack-slash">/</span> Tienda</h3>
@@ -449,8 +504,8 @@
             <li>Pruebo todo el proceso de reserva o compra antes de entregarte</li>
           </ul>
           <div class="pack-btns-dual">
-            <a class="pack-btn" href="/boceto?o=web&pack=reservas">Reservas <span class="arr">→</span></a>
-            <a class="pack-btn" href="/boceto?o=web&pack=tienda">Tienda <span class="arr">→</span></a>
+            <a class="pack-btn" href="/boceto?o=web&pack=reservas">Reservas <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></a>
+            <a class="pack-btn" href="/boceto?o=web&pack=tienda">Tienda <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></a>
           </div>
         </article>
       </div>
@@ -506,7 +561,7 @@
         </article>
       </div>
       <div class="vrow">
-        <a class="link-lime" href="/boceto?o=web">Cuéntame tu idea <span class="arr">→</span></a>
+        <a class="link-lime" href="/boceto?o=web">Cuéntame tu idea <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></a>
       </div>
     </section>
 
@@ -591,7 +646,7 @@
         <h2 class="final-title reveal">¿Vemos cómo<br />quedaría <em>la tuya</em>?</h2>
         <p class="final-text reveal reveal-delay-1">Escríbeme, cuéntame a qué te dedicas y te preparo un boceto gratis. Te llega a tu correo en menos de 48 h. Si te convence, hablamos. Si no, sin problema.</p>
         <div class="final-actions reveal reveal-delay-2">
-          <button class="btn-lime btn-big" type="button" data-boceto>Pídeme tu boceto gratis <span class="arr">→</span></button>
+          <button class="btn-lime btn-big" type="button" data-boceto>Pídeme tu boceto gratis <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span></button>
           <p class="final-mail">o directamente a <a href="mailto:hola@estudiojota.es">hola@estudiojota.es</a></p>
         </div>
       </div>
@@ -641,7 +696,7 @@
 <!--site-footer:end-->
 
   <a class="talk-float" id="talkFloat" href="/boceto?o=web" aria-label="Pídeme tu boceto">
-    <span>Boceto gratis</span><span class="arr">→</span>
+    <span>Boceto gratis</span><span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span>
   </a>
 
   <!-- Flujo de contacto (mismo que el portfolio) -->
@@ -649,9 +704,9 @@
     <div class="chat-back-drop" data-close-chat></div>
     <div class="chat-panel">
       <header class="chat-top">
-        <button class="chat-prev" type="button" id="chatPrev" hidden>← Atrás</button>
+        <button class="chat-prev" type="button" id="chatPrev" hidden><span class="icon"><svg><use href="#icon-arrow-left"/></svg></span> Atrás</button>
         <span class="chat-count" id="chatCount">01 / 04</span>
-        <button class="chat-x" type="button" data-close-chat aria-label="Cerrar">✕</button>
+        <button class="chat-x" type="button" data-close-chat aria-label="Cerrar"><span class="icon"><svg><use href="#icon-close"/></svg></span></button>
       </header>
       <div class="chat-bar"><span id="chatBar"></span></div>
       <div class="chat-body">
@@ -743,7 +798,7 @@
             <p class="chat-legal">Al enviar aceptas la <a href="/privacidad" target="_blank" rel="noopener">privacidad</a>. No spam.</p>
             <button class="chat-send" type="submit" id="chatSend">
               <span data-label>Enviar</span>
-              <span class="arr">→</span>
+              <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span>
             </button>
             <p class="chat-status" id="chatStatus" role="status" aria-live="polite" hidden></p>
           </form>
@@ -756,7 +811,7 @@
   <div class="sticky-cta-bar" id="stickyCta" hidden>
     <button type="button" class="sticky-cta-btn" data-boceto>
       Pide tu boceto gratis
-      <span class="arr">→</span>
+      <span class="arr icon"><svg><use href="#icon-arrow-right"/></svg></span>
     </button>
   </div>
 

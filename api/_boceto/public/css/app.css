@@ -307,7 +307,7 @@ a.u:hover{color:var(--accent);border-color:var(--accent)}
 .chips-check label:hover span{border-color:rgba(244,242,238,.34)}
 .chips-check input:checked+span{color:#0a0a0a;border-color:var(--accent)}
 .chips-check input:checked+span::before{transform:none}
-.chips-check input:checked+span::after{content:"✓";font-size:13px}
+.chips-check input:checked+span::after{content:"";display:inline-block;width:12px;height:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg shape-rendering='crispEdges' fill='%23bcff4d'%3E%3Crect x='9' y='2' width='1' height='1'/%3E%3Crect x='8' y='3' width='1' height='1'/%3E%3Crect x='7' y='4' width='1' height='1'/%3E%3Crect x='4' y='7' width='1' height='1'/%3E%3Crect x='5' y='6' width='1' height='1'/%3E%3Crect x='6' y='5' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");background-size:contain}
 .chips-check input:disabled+span{opacity:.35;cursor:not-allowed}
 .chips-check input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
 #objetivos{display:grid;grid-template-columns:1fr;gap:10px}
@@ -653,4 +653,43 @@ a.u:hover{color:var(--accent);border-color:var(--accent)}
   .panel-foot .btn-lime{min-height:52px}
   .footer{padding-bottom:calc(32px + var(--foot-h) + var(--kb,0px))}
   body.nav-open .panel-foot{visibility:hidden;pointer-events:none}
+}
+/* Pixel art icons */
+.icon{display:inline-block;width:18px;height:18px;vertical-align:middle;flex-shrink:0}
+.icon svg{width:100%;height:100%;fill:currentColor}
+
+/* Pack chip */
+.pack-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(188,255,77,0.12);
+  border:1px solid rgba(188,255,77,0.3);
+  border-radius:8px;
+  padding:8px 12px;
+  margin:16px 0;
+  font-size:14px;
+  color:#f4f2ee;
+}
+.pack-chip-label{
+  font-weight:500;
+  opacity:0.8;
+}
+.pack-chip-value{
+  font-weight:600;
+  color:#bcff4d;
+}
+.pack-chip-remove{
+  background:transparent;
+  border:none;
+  color:#f4f2ee;
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+  padding:0 4px;
+  opacity:0.6;
+  transition:opacity 0.2s;
+}
+.pack-chip-remove:hover{
+  opacity:1;
 }

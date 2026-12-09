@@ -14,9 +14,9 @@
 - [Listado de trabajos](https://www.estudiojota.es/trabajos)
 - [Mona Real Estate](https://www.estudiojota.es/trabajos/mona-real-estate): web inmobiliaria diseñada y desarrollada por Jaime en su trabajo (Kit Digital), WordPress con plugin
 - [KW Solutions](https://www.estudiojota.es/trabajos/kw-solutions): web corporativa WordPress para una empresa del Grupo TOPdigital, diseñada y desarrollada por Jaime en su trabajo
-- [José Moro](https://josemoroespinosa.com/): web personal que he diseñado y desarrollado en mi trabajo para el bodeguero José Moro: biografía, conferencias y catas privadas.
-- [FleetCentinel](https://fleetcentinel.com/): web que he diseñado y desarrollado en mi trabajo para FleetCentinel, software de gestión de flotas de TDconsulting, empresa del Grupo TOPdigital.
-- [World Spanish Guitar](https://www.fundacionguitarra.com/): web que he diseñado y desarrollado en mi trabajo para la World Spanish Guitar Foundation, que promueve y difunde la guitarra española desde Málaga.
+- [FleetCentinel](https://www.estudiojota.es/trabajos/fleetcentinel): web que he diseñado y desarrollado en mi trabajo para FleetCentinel, software de gestión de flotas de TDconsulting, empresa del Grupo TOPdigital.
+- [José Moro](https://www.estudiojota.es/trabajos/jose-moro): web personal que he diseñado y desarrollado en mi trabajo para el bodeguero José Moro: biografía, conferencias y catas privadas.
+- [World Spanish Guitar](https://www.estudiojota.es/trabajos/world-spanish-guitar): web que he diseñado y desarrollado en mi trabajo para la World Spanish Guitar Foundation, que promueve y difunde la guitarra española desde Málaga.
 
 ## Blog
 - [¿Necesito web si ya tengo Instagram?](https://www.estudiojota.es/blog/necesito-web-si-tengo-instagram)

@@ -336,4 +336,16 @@
     } catch (_) {}
     setCookieBar(false);
   });
+
+  /* ——— Sticky CTA bar (mobile only) ——— */
+  const stickyCta = document.getElementById("stickyCta");
+  if (stickyCta && heroEl && window.innerWidth < 768) {
+    scrollTasks.push(() => {
+      const heroVisible = heroEl.getBoundingClientRect().bottom > 100;
+      const cookieVisible = !cookieBar?.hidden;
+      const shouldShow = !heroVisible && !cookieVisible;
+      stickyCta.hidden = !shouldShow;
+      document.body.classList.toggle("has-sticky-cta", shouldShow);
+    });
+  }
 })();

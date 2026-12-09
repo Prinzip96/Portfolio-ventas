@@ -241,6 +241,24 @@
           </div>
         </section>
 
+        <!-- Trust strip -->
+        <div class="trust-strip">
+          <div class="trust-items">
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">⏱️</span>
+              <span class="trust-text">Boceto gratis en menos de 48 h</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">💰</span>
+              <span class="trust-text">Precio cerrado (sin adelantos)</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">✓</span>
+              <span class="trust-text">Si no te convence, no pagas nada</span>
+            </div>
+          </div>
+        </div>
+
         <div class="orbit-ui" id="orbitUI" aria-live="polite">
           <div class="orbit-head">
             <h2 class="section-title">Trabajos</h2>
@@ -399,7 +417,7 @@
             <li>Mapa y horario</li>
             <li>Publicación con tu dominio</li>
           </ul>
-          <button class="pack-btn" type="button" data-boceto>Pídeme el boceto <span class="arr">→</span></button>
+          <a class="pack-btn" href="/boceto?o=web&pack=escaparate">Pídeme el boceto <span class="arr">→</span></a>
         </article>
         <article class="pack is-top reveal reveal-delay-1">
           <span class="pack-badge">Recomendado</span>
@@ -413,7 +431,7 @@
             <li>Formulario que llega a tu correo</li>
             <li>SEO básico para salir en Google con tu ciudad</li>
           </ul>
-          <button class="pack-btn" type="button" data-boceto>Pídeme el boceto <span class="arr">→</span></button>
+          <a class="pack-btn" href="/boceto?o=web&pack=negocio">Pídeme el boceto <span class="arr">→</span></a>
         </article>
         <article class="pack reveal reveal-delay-2">
           <h3 class="pack-name">Reservas <span class="pack-slash">/</span> Tienda</h3>
@@ -429,7 +447,7 @@
             <li>Avisos por correo o WhatsApp</li>
             <li>Pruebo todo el proceso de reserva o compra antes de entregarte</li>
           </ul>
-          <button class="pack-btn" type="button" data-boceto>Pídeme el boceto <span class="arr">→</span></button>
+          <a class="pack-btn" href="/boceto?o=web&pack=reservas">Pídeme el boceto <span class="arr">→</span></a>
         </article>
       </div>
       <p class="pack-note">Precios + IVA. El dominio va a tu nombre y el mantenimiento es opcional: los dos te los detallo por escrito junto al precio cerrado.</p>
@@ -728,6 +746,14 @@
         </section>
       </div>
     </div>
+  </div>
+
+  <!-- Mobile sticky CTA bar -->
+  <div class="sticky-cta-bar" id="stickyCta" hidden>
+    <button type="button" class="sticky-cta-btn" data-boceto>
+      Pide tu boceto gratis
+      <span class="arr">→</span>
+    </button>
   </div>
 
   <div class="cookie-bar" id="cookieBar" hidden>

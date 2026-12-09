@@ -551,7 +551,7 @@
           });
         } else if (m.id === 'pagos') {
           out.push(rect(x, y2, w, 76, T.alt, 8));
-          out.push(rect(x + 16, y2 + 16, 44, 28, T.principal, 6) + text(x + 38, y2 + 35, '💳', { size: 18, anchor: 'middle' }));
+          out.push(rect(x + 16, y2 + 16, 44, 28, T.principal, 6) + text(x + 38, y2 + 35, '€', { size: 18, anchor: 'middle', weight: 700 }));
           out.push(text(x + 72, y2 + 28, '**** 1234', { size: 14, weight: F.bb }));
           out.push(text(x + 72, y2 + 46, 'Tarjeta principal', { size: 12, fill: T.muted }));
           const items = ['Bizum', 'PayPal', 'Añadir tarjeta'];
@@ -595,7 +595,7 @@
           out.push(rect(x, y2, w, 88, T.principal, 10));
           out.push(text(x + 20, y2 + 32, 'Tus puntos', { size: 14, fill: T.onP, weight: F.bb }));
           out.push(text(x + 20, y2 + 64, '1,240', { head: true, size: 32, fill: T.onP }));
-          out.push(text(x + w - 20, y2 + 67, '🎁', { size: 28, anchor: 'end' }));
+          out.push(text(x + w - 20, y2 + 67, '★', { size: 28, anchor: 'end' }));
           const items = ['10% en tu próximo pedido', 'Envío gratis', 'Regalo sorpresa'];
           items.forEach((it, i) => {
             const ry = y2 + 104 + i * 44;

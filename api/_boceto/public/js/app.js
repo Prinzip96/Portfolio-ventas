@@ -25,7 +25,7 @@
     const valid = ['escaparate', 'negocio', 'reservas', 'tienda'];
     return valid.includes(p) ? p : '';
   })();
-  const NOTES = { 1: 'tus colores, aquí ↓', 2: 'tu nombre, arriba ↓', 3: '← así, más o menos', 4: 'tus secciones ↓', 5: 'tus fotos, en el boceto final', 6: 'el de verdad lo hago a mano' };
+  const NOTES = { 1: 'tus colores, aquí', 2: 'tu nombre, arriba', 3: 'así, más o menos', 4: 'tus secciones', 5: 'tus fotos, en el boceto final', 6: 'el de verdad lo hago a mano' };
 
   const DEF = { tipo: 'wordpress', nombre: '', sector: '', ciudad: '', enlace: '', paleta: 'mar', colores: { principal: '#0f4c5c', acento: '#f28c38', fondo: 'claro' }, fuente: 'moderna', estilo: 'limpio', ambiente: [], referencias: '', secciones: ['servicios', 'reservas', 'galeria', 'contacto'], otras: '', objetivos: [], detalle: '' };
   const DEF_SECCIONES_WEB = ['servicios', 'reservas', 'galeria', 'contacto'];

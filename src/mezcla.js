@@ -216,7 +216,7 @@ function start() {
     if (k === active) return; active = k; const p = P[k];
     oc.textContent = p.i; pips.forEach((d, i) => d.classList.toggle('is-on', i === k));
     oi.textContent = p.i; on.textContent = p.name; ot.textContent = p.tags; oy.textContent = p.year; oy.hidden = !p.year; if (od) { od.textContent = p.desc; od.hidden = !p.desc; }
-    og.innerHTML = `${p.go} <span class="arr">${p.ext ? '↗' : '→'}</span>`;
+    og.innerHTML = `${p.go} <span class="arr icon"><svg><use href="${p.ext ? '#icon-arrow-external' : '#icon-arrow-right'}"/></svg></span>`;
     plate.href = p.url;
     if (p.ext) { plate.target = '_blank'; plate.rel = 'noopener noreferrer'; } else { plate.removeAttribute('target'); plate.removeAttribute('rel'); }
     plate.setAttribute('aria-label', `${p.go}: ${p.name}`);

@@ -13,8 +13,8 @@
 
 ## Trabajos
 - [Listado de trabajos](https://www.estudiojota.es/trabajos)
-- [Caso Mona Real Estate](https://www.estudiojota.es/trabajos/mona-real-estate): inmobiliaria, WordPress, plugin a medida
-- [Caso KW Solutions](https://www.estudiojota.es/trabajos/kw-solutions): web corporativa WordPress, trabajo en el grupo (etapa Top Digital)
+- [Mona Real Estate](https://www.estudiojota.es/trabajos/mona-real-estate): web inmobiliaria diseñada y desarrollada por Jaime en su trabajo (Kit Digital), WordPress con plugin
+- [KW Solutions](https://www.estudiojota.es/trabajos/kw-solutions): web corporativa WordPress para una empresa del Grupo TOPdigital, diseñada y desarrollada por Jaime en su trabajo
 
 ## Blog
 - [¿Necesito web si ya tengo Instagram?](https://www.estudiojota.es/blog/necesito-web-si-tengo-instagram)
@@ -26,4 +26,4 @@
 - Email: hola@estudiojota.es
 - Instagram: https://www.instagram.com/estudiojotaweb/
 - LinkedIn: https://www.linkedin.com/in/jaime-sanchez-2835342b7/
-- Zona: Torremolinos y Málaga, en remoto para toda España
+- Zona: Málaga, en remoto para toda España

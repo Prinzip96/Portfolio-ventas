@@ -107,11 +107,11 @@ function start() {
 
   /* ---- trabajos ---- */
   const P = [
-    { key: 'mona', i: '01', name: 'Mona Real Estate', tags: 'Inmobiliaria · WordPress · Plugin a medida', year: '2026', desc: 'Web editable para que ellos mismos suban sus inmuebles, con un plugin hecho para su forma de trabajar.', url: '/trabajos/mona-real-estate', ext: false, bar: 'monarealestate.es', go: 'Ver caso' },
-    { key: 'kw', i: '02', name: 'KW Solutions', tags: 'Web corporativa · WordPress editable', year: '2026', desc: 'Web de empresa que el cliente puede actualizar sin depender de nadie.', url: '/trabajos/kw-solutions', ext: false, bar: 'kwsolutions.es', go: 'Ver caso' },
+    { key: 'mona', i: '01', name: 'Mona Real Estate', tags: 'Mi trabajo · Inmobiliaria · WordPress', year: '2026', desc: 'Web inmobiliaria que he diseñado y desarrollado en mi trabajo, dentro de un proyecto de Kit Digital, con un plugin para que suban ellos mismos los inmuebles.', url: '/trabajos/mona-real-estate', ext: false, bar: 'monarealestate.es', go: 'Ver caso' },
+    { key: 'kw', i: '02', name: 'KW Solutions', tags: 'Mi trabajo · Web corporativa · WordPress', year: '2026', desc: 'Web que he diseñado y desarrollado en mi trabajo para KW Solutions, empresa de eficiencia energética del Grupo TOPdigital, editable sin depender de un desarrollador.', url: '/trabajos/kw-solutions', ext: false, bar: 'kwsolutions.es', go: 'Ver caso' },
     { key: 'desbloque', i: '03', name: 'Desbloque', tags: 'Proyecto de clase · Marketing', year: '2026', desc: 'Web de una agencia de marketing hecha en clase: estrategia, creatividad y datos.', url: 'https://desbloque.com', ext: true, bar: 'desbloque.com', go: 'Ver web' },
-    { key: 'phobia', i: '04', name: 'Phobia', tags: 'Proyecto propio · Hostelería y eventos', year: '2025', desc: 'Proyecto propio para enseñar cómo podría ser la web de un local de ocio.', url: 'https://prinzip96.github.io/PHOBIA/index.html', ext: true, bar: 'prinzip96.github.io/PHOBIA', go: 'Ver web' },
-    { key: 'distrito4', i: '05', name: 'Distrito 4', tags: 'Proyecto propio · Hostelería', year: '2025', desc: 'Proyecto propio de concepto para un local de hostelería.', url: 'https://prinzip96.github.io/Distrito-4/', ext: true, bar: 'prinzip96.github.io/Distrito-4', go: 'Ver web' },
+    { key: 'phobia', i: '04', name: 'Phobia', tags: 'Proyecto de clase · Ocio y eventos', year: '2025', desc: 'Concepto de diseño web para un evento y local de ocio, hecho en clase.', url: 'https://prinzip96.github.io/PHOBIA/index.html', ext: true, bar: 'prinzip96.github.io/PHOBIA', go: 'Ver web' },
+    { key: 'distrito4', i: '05', name: 'Distrito 4', tags: 'Proyecto de clase · Hostelería', year: '2025', desc: 'Concepto de diseño web para un local de hostelería, hecho en clase.', url: 'https://prinzip96.github.io/Distrito-4/', ext: true, bar: 'prinzip96.github.io/Distrito-4', go: 'Ver web' },
   ];
   const N = P.length, STEP = Math.PI * 2 / N, TW = 1024, TH = 700, BAR = 56;
   const items = [];

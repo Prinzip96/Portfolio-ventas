@@ -28,7 +28,7 @@
 .tw-card-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-bottom: 1px solid var(--line); }
 .tw-card-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--bg-3); }
 .tw-card-bar span { margin-left: 12px; font-size: 12px; color: var(--muted); }
-.tw-card-shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.tw-card-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .tw-card-body { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.6vw, 36px); }
 .tw-card .k { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .tw-card h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.02; }

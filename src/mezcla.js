@@ -109,9 +109,12 @@ function start() {
   const P = [
     { key: 'mona', i: '01', name: 'Mona Real Estate', tags: 'Mi trabajo · Inmobiliaria · WordPress', year: '2026', desc: 'Web inmobiliaria que he diseñado y desarrollado en mi trabajo, dentro de un proyecto de Kit Digital, con un plugin para que suban ellos mismos los inmuebles.', url: '/trabajos/mona-real-estate', ext: false, bar: 'monarealestate.es', go: 'Ver caso' },
     { key: 'kw', i: '02', name: 'KW Solutions', tags: 'Mi trabajo · Web corporativa · WordPress', year: '2026', desc: 'Web que he diseñado y desarrollado en mi trabajo para KW Solutions, empresa de eficiencia energética del Grupo TOPdigital, editable sin depender de un desarrollador.', url: '/trabajos/kw-solutions', ext: false, bar: 'kwsolutions.es', go: 'Ver caso' },
-    { key: 'desbloque', i: '03', name: 'Desbloque', tags: 'Proyecto de clase · Marketing', year: '2026', desc: 'Web de una agencia de marketing hecha en clase: estrategia, creatividad y datos.', url: 'https://desbloque.com', ext: true, bar: 'desbloque.com', go: 'Ver web' },
-    { key: 'phobia', i: '04', name: 'Phobia', tags: 'Proyecto de clase · Ocio y eventos', year: '2025', desc: 'Concepto de diseño web para un evento y local de ocio, hecho en clase.', url: 'https://prinzip96.github.io/PHOBIA/index.html', ext: true, bar: 'prinzip96.github.io/PHOBIA', go: 'Ver web' },
-    { key: 'distrito4', i: '05', name: 'Distrito 4', tags: 'Proyecto de clase · Hostelería', year: '2025', desc: 'Concepto de diseño web para un local de hostelería, hecho en clase.', url: 'https://prinzip96.github.io/Distrito-4/', ext: true, bar: 'prinzip96.github.io/Distrito-4', go: 'Ver web' },
+    { key: 'josemoro', i: '03', name: 'José Moro', tags: 'Mi trabajo · Web personal · Bodeguero', year: '', desc: 'Web personal que he diseñado y desarrollado en mi trabajo para el bodeguero José Moro: biografía, conferencias y catas privadas.', url: 'https://josemoroespinosa.com/', ext: true, bar: 'josemoroespinosa.com', go: 'Ver web' },
+    { key: 'fleetcentinel', i: '04', name: 'FleetCentinel', tags: 'Mi trabajo · Software de flotas', year: '', desc: 'Web que he diseñado y desarrollado en mi trabajo para FleetCentinel, software de gestión de flotas de TDconsulting, empresa del Grupo TOPdigital.', url: 'https://fleetcentinel.com/', ext: true, bar: 'fleetcentinel.com', go: 'Ver web' },
+    { key: 'fundacionguitarra', i: '05', name: 'World Spanish Guitar', tags: 'Mi trabajo · Fundación cultural', year: '', desc: 'Web que he diseñado y desarrollado en mi trabajo para la World Spanish Guitar Foundation, que promueve y difunde la guitarra española desde Málaga.', url: 'https://www.fundacionguitarra.com/', ext: true, bar: 'fundacionguitarra.com', go: 'Ver web' },
+    { key: 'desbloque', i: '06', name: 'Desbloque', tags: 'Proyecto de clase · Marketing', year: '2026', desc: 'Web de una agencia de marketing hecha en clase: estrategia, creatividad y datos.', url: 'https://desbloque.com', ext: true, bar: 'desbloque.com', go: 'Ver web' },
+    { key: 'phobia', i: '07', name: 'Phobia', tags: 'Proyecto de clase · Ocio y eventos', year: '2025', desc: 'Concepto de diseño web para un evento y local de ocio, hecho en clase.', url: 'https://prinzip96.github.io/PHOBIA/index.html', ext: true, bar: 'prinzip96.github.io/PHOBIA', go: 'Ver web' },
+    { key: 'distrito4', i: '08', name: 'Distrito 4', tags: 'Proyecto de clase · Hostelería', year: '2025', desc: 'Concepto de diseño web para un local de hostelería, hecho en clase.', url: 'https://prinzip96.github.io/Distrito-4/', ext: true, bar: 'prinzip96.github.io/Distrito-4', go: 'Ver web' },
   ];
   const N = P.length, STEP = Math.PI * 2 / N, TW = 1024, TH = 700, BAR = 56;
   const items = [];
@@ -215,7 +218,7 @@ function start() {
   function setActive(k) {
     if (k === active) return; active = k; const p = P[k];
     oc.textContent = p.i; pips.forEach((d, i) => d.classList.toggle('is-on', i === k));
-    oi.textContent = p.i; on.textContent = p.name; ot.textContent = p.tags; oy.textContent = p.year; if (od) { od.textContent = p.desc; od.hidden = !p.desc; }
+    oi.textContent = p.i; on.textContent = p.name; ot.textContent = p.tags; oy.textContent = p.year; oy.hidden = !p.year; if (od) { od.textContent = p.desc; od.hidden = !p.desc; }
     og.innerHTML = `${p.go} <span class="arr">${p.ext ? '↗' : '→'}</span>`;
     plate.href = p.url;
     if (p.ext) { plate.target = '_blank'; plate.rel = 'noopener noreferrer'; } else { plate.removeAttribute('target'); plate.removeAttribute('rel'); }

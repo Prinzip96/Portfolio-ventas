@@ -199,9 +199,14 @@ button.link-lime {
 .trust-strip {
   background: linear-gradient(to bottom, rgba(188, 255, 77, 0.08) 0%, transparent 100%);
   border-top: 1px solid rgba(188, 255, 77, 0.15);
-  padding: 20px var(--pad);
+  padding: 24px var(--pad) 20px;
+  margin-top: 32px;
   position: relative;
   z-index: 1;
+}
+/* Iconos en color acento */
+.trust-strip .icon svg {
+  fill: var(--accent);
 }
 .trust-items {
   display: flex;

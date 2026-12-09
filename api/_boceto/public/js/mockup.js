@@ -325,7 +325,7 @@
             const tx = pad + 128;
             out.push(text(tx, cy + 34, it, { head: true, size: 19 }));
             out.push(bars(tx, cy + 50, CW - 128 - 18, 2, 7, 14, T.bar, 0.6));
-            out.push(text(tx, cy + 94, 'Ver más →', { size: 13, weight: F.bb, fill: T.ink }));
+            out.push(text(tx, cy + 94, 'Ver más', { size: 13, weight: F.bb, fill: T.ink }));
             if (!soft) out.push(rect(pad, cy + 112 + 8, CW, 1, T.line, 0));
           });
           y += P.items.length * 128 - 16;
@@ -340,7 +340,7 @@
           const tx = cx + (soft ? 20 : 0);
           out.push(text(tx, cy + ih + 38, it, { head: true, size: mob ? 21 : 24 }));
           out.push(bars(tx, cy + ih + 56, cw - (soft ? 40 : 0) - 20, 2, 8, 16, T.bar, 0.55));
-          out.push(text(tx, cy + ih + 104, 'Ver más →', { size: 14, weight: F.bb, fill: T.ink }));
+          out.push(text(tx, cy + ih + 104, 'Ver más', { size: 14, weight: F.bb, fill: T.ink }));
         });
         y += Math.ceil(P.items.length / cols) * (ih + 128) - 10;
       },
@@ -358,7 +358,7 @@
           const hh = heading(x, y + 80, 'Sobre nosotros', `Detrás de ${name}`, { max: 520 });
           let ty = y + 80 + hh;
           out.push(bars(x, ty - 8, 480, 4, 9, 22, T.bar, 0.5)); ty += 4 * 22 + 24;
-          out.push(text(x, ty + 20, 'Conócenos →', { size: 15, weight: F.bb, fill: T.ink }));
+          out.push(text(x, ty + 20, 'Conócenos', { size: 15, weight: F.bb, fill: T.ink }));
           y += ih;
         }
       },

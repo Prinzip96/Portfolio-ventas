@@ -389,6 +389,11 @@ html.j-flat .jstage-anchor {
     line-height: 1.55;
   }
 
+  /* Títulos que la regla anterior dejaba a 16px en móvil/tablet */
+  .wave-copy .precio-line { font-size: clamp(40px, 10vw, 64px); line-height: .98; }
+  .pack .pack-price { font-size: clamp(44px, 11vw, 60px); line-height: .95; }
+  .pack .pack-price--two, .pack .pack-price--two p { font-size: clamp(32px, 8vw, 44px); }
+
   /* Ritmo un poco más holgado en bloques largos */
   .pack-grid {
     gap: 28px;

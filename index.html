@@ -179,6 +179,7 @@
   <link rel="stylesheet" href="./css/mezcla.css" />
   <link rel="stylesheet" href="./css/venta.css" />
   <link rel="stylesheet" href="./css/movil.css" />
+  <link rel="stylesheet" href="./demos/demos.css" />
   <link rel="stylesheet" href="./css/chat.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="./css/chat.css" /></noscript>
 </head>
@@ -383,6 +384,26 @@
     </div>
 
     <div id="rest">
+    <!-- Webs de ejemplo que se pueden tocar (demos/demos.js) -->
+    <section class="pru" id="pruebalas" data-tema="restaurante" aria-labelledby="pruT">
+      <div class="pru-in">
+        <div>
+          <h2 id="pruT">No te lo cuento. Tócalo.</h2>
+          <p class="pru-txt">Tres negocios, tres webs que no se parecen en nada. Pide un espeto, cámbiate el pelo o reforma una cocina. La tuya también tendría su propio estilo.</p>
+          <div class="pru-sel" role="group" aria-label="Elige una web de ejemplo">
+            <button type="button" data-ver="restaurante" aria-pressed="true"><b>Restaurante</b><span>Carta y mesa</span></button>
+            <button type="button" data-ver="peluqueria" aria-pressed="false"><b>Peluquería</b><span>Citas</span></button>
+            <button type="button" data-ver="reformas" aria-pressed="false"><b>Reformas</b><span>Presupuesto al momento</span></button>
+          </div>
+          <a class="pru-cta pru-pc" href="/boceto?o=ejemplos">Quiero una así para mi negocio</a>
+        </div>
+        <div>
+          <div data-demo="restaurante"></div>
+          <p class="pru-nota">Los tres negocios y sus precios son inventados.</p>
+          <p class="pru-fin"><a class="pru-cta" href="/boceto?o=ejemplos">Quiero una así para mi negocio</a></p>
+        </div>
+      </div>
+    </section>
     <!-- 3 · Cómo funciona -->
     <section class="process" id="como-funciona">
       <div class="vhead">
@@ -791,5 +812,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+<script src="./demos/demos.js" defer></script>
 </body>
 </html>

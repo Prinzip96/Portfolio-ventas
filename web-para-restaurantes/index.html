@@ -151,6 +151,7 @@
   <link rel="stylesheet" href="/css/site-footer.css" />
   <link rel="stylesheet" href="/css/servicio.css" />
   <link rel="stylesheet" href="/css/movil.css" />
+  <link rel="stylesheet" href="/demos/demos.css" />
   <link rel="stylesheet" href="/css/restaurantes.css" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -204,26 +205,11 @@
           <button type="button" data-vista="pdf" aria-pressed="false">Carta en PDF</button>
           <button type="button" data-vista="web" aria-pressed="true">Carta en tu web</button>
         </div>
-        <div class="rt-movil" id="movil" data-vista="web">
-          <div class="rt-web">
-            <div class="rt-cab">
-              <p class="rt-nombre">Casa Lumbre</p>
-              <button type="button" id="idioma" aria-label="Ver la carta en inglés">EN</button>
-              <p class="rt-hora" data-es="Hoy, de 13:00 a 16:30 y de 20:00 a 23:30" data-en="Today, 13:00 to 16:30 and 20:00 to 23:30">Hoy, de 13:00 a 16:30 y de 20:00 a 23:30</p>
-            </div>
-            <div class="rt-filtros" role="group" aria-label="Filtrar la carta">
-              <button type="button" data-sin="g" aria-pressed="false" data-es="Sin gluten" data-en="Gluten-free">Sin gluten</button>
-              <button type="button" data-sin="l" aria-pressed="false" data-es="Sin lácteos" data-en="Dairy-free">Sin lácteos</button>
-            </div>
-            <ul class="rt-carta" id="carta" aria-live="polite"></ul>
-            <div class="rt-pie" aria-hidden="true"><span data-es="Llamar" data-en="Call">Llamar</span><span data-es="Reservar" data-en="Book">Reservar</span></div>
-          </div>
-          <div class="rt-pdf" aria-hidden="true">
-            <p class="rt-pdf-bar">carta_definitiva_v3.pdf</p>
-            <div class="rt-hoja" id="hoja"></div>
-          </div>
+        <div class="rt-caja" id="caja" data-vista="web">
+          <div data-demo="restaurante"></div>
+          <div class="rt-pdf" aria-hidden="true"><p class="rt-pdf-bar">carta_definitiva_v3.pdf</p><div class="rt-hoja" id="hoja"></div></div>
         </div>
-        <p class="rt-nota">Toca los botones: la carta funciona. Casa Lumbre es un restaurante inventado para el ejemplo.</p>
+        <p class="rt-nota">Ábrela, filtra, cambia de idioma y pide. Casa Lumbre es un restaurante inventado para el ejemplo.</p>
       </div>
     </section>
 
@@ -302,43 +288,19 @@
 </footer>
 <!--site-footer:end-->
   <script src="/js/nav-mobile.js"></script>
+  <script src="/demos/demos.js"></script>
   <script>
     (() => {
       const nav = document.getElementById("nav");
       const pega = () => nav.classList.toggle("is-stuck", scrollY > 40);
       addEventListener("scroll", pega, { passive: true }); pega();
-      // Carta de ejemplo: g = gluten, l = lácteos, h = huevo, p = pescado
-      const A = { es: { g: "gluten", l: "lácteos", h: "huevo", p: "pescado" }, en: { g: "gluten", l: "dairy", h: "egg", p: "fish" } };
-      const C = [
-        ["Boquerones fritos", "Fried anchovies", "11,00", "gp"],
-        ["Croquetas de puchero", "Stew croquettes", "9,50", "glh"],
-        ["Ensalada malagueña", "Málaga cod and orange salad", "10,50", "ph"],
-        ["Espeto de sardinas", "Grilled sardines on a skewer", "8,00", "p"],
-        ["Arroz de verduras", "Vegetable rice", "14,00", ""],
-        ["Tarta de queso", "Cheesecake", "6,00", "glh"]
-      ];
-      const m = document.getElementById("movil"), carta = document.getElementById("carta"), boton = document.getElementById("idioma");
-      const sin = new Set(); let l = "es";
-      const pinta = () => {
-        const i = l === "es" ? 0 : 1, lista = C.filter((p) => ![...sin].some((a) => p[3].includes(a)));
-        carta.innerHTML = lista.map((p) => `<li><b>${p[i]}</b><span>${i ? p[2].replace(",", ".") : p[2]} €</span><small>${p[3] ? (i ? "Contains " : "Lleva ") + [...p[3]].map((a) => A[l][a]).join(", ") : i ? "None of the allergens in this example" : "Sin los alérgenos del ejemplo"}</small></li>`).join("");
-        carta.lang = l;
-        m.querySelectorAll("[data-es]").forEach((e) => (e.textContent = e.dataset[l]));
-        boton.textContent = l === "es" ? "EN" : "ES";
-        boton.setAttribute("aria-label", l === "es" ? "Ver la carta en inglés" : "Ver la carta en español");
-      };
-      m.querySelectorAll("[data-sin]").forEach((b) => b.addEventListener("click", () => {
-        const k = b.dataset.sin; sin.has(k) ? sin.delete(k) : sin.add(k);
-        b.setAttribute("aria-pressed", sin.has(k)); pinta();
+      const caja = document.getElementById("caja"), bs = document.querySelectorAll(".rt-cambio button");
+      bs.forEach((b) => b.addEventListener("click", () => {
+        caja.dataset.vista = b.dataset.vista;
+        caja.querySelector("[data-demo]").inert = b.dataset.vista === "pdf";
+        bs.forEach((x) => x.setAttribute("aria-pressed", x === b));
       }));
-      boton.addEventListener("click", () => { l = l === "es" ? "en" : "es"; pinta(); });
-      document.querySelectorAll(".rt-cambio button").forEach((b) => b.addEventListener("click", () => {
-        m.dataset.vista = b.dataset.vista;
-        m.querySelector(".rt-web").inert = b.dataset.vista === "pdf";
-        document.querySelectorAll(".rt-cambio button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      }));
-      document.getElementById("hoja").innerHTML = "<b>CASA LUMBRE</b>" + ["ENTRANTES", "PESCADOS", "ARROCES", "POSTRES"].map((t) => `<div><i>${t}</i>${C.concat(C).map((p) => `<p>${p[0]} <span>${p[2]}</span></p>`).join("")}</div>`).join("");
-      pinta();
+      document.getElementById("hoja").innerHTML = "<b>CASA LUMBRE</b>" + ["ENTRANTES", "PESCADOS", "ARROCES", "POSTRES"].map((t) => `<div><i>${t}</i>${Demos.PLATOS.concat(Demos.PLATOS).map((p) => `<p>${p.es[0]} <span>${p.e}</span></p>`).join("")}</div>`).join("");
     })();
   </script>
 </body>

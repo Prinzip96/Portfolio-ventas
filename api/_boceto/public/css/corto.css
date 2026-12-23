@@ -1,0 +1,39 @@
+/* Formulario corto. Nada fijo abajo y ningún ajuste por el teclado: el móvil coloca el campo él solo. */
+html{scroll-padding-top:calc(var(--navh) + 24px)}
+.corto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(40px,7vw,120px);align-items:start;max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,88px) var(--pad) 96px}
+.corto .title{max-width:11ch;text-wrap:balance}
+.corto .sub{font-size:17px;color:#b4b3ad}
+.corto .sub b{color:var(--fg);font-weight:500;overflow-wrap:anywhere}
+.corto-pasos{margin:36px 0 0;padding:0;list-style:none;counter-reset:p;max-width:46ch}
+.corto-pasos li{counter-increment:p;position:relative;padding:16px 0 16px 40px;border-top:1px solid var(--line);color:#b4b3ad}
+.corto-pasos li::before{content:counter(p);position:absolute;left:0;top:12px;font-family:var(--font-display);font-size:24px;line-height:1.3;color:var(--accent)}
+.corto-pasos b{color:var(--fg);font-weight:500}
+.corto-panel{padding:32px;border:1px solid var(--line);border-radius:16px;background:var(--bg-soft)}
+.corto #f{padding:0;overflow:visible}
+.campo{display:block;margin:0 0 8px;font-size:15px;font-weight:500}
+.campo small{margin-left:4px;font-size:14px;font-weight:400;color:#a3a29c}
+.corto #f>input,.corto textarea{display:block;width:100%;min-height:52px;margin:0 0 20px;padding:12px 14px;border:1px solid rgba(244,242,238,.32);border-radius:10px;background:var(--bg);color:var(--fg);font-size:17px;line-height:1.5}
+.corto textarea{resize:vertical}
+.corto textarea::placeholder{color:#94938d}
+.corto #f>input:focus,.corto textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.corto [aria-invalid=true]{border-color:#ff8e8e!important}
+.corto .err{margin:-12px 0 20px}
+.corto .check{min-height:44px;margin:4px 0 16px}
+.corto .check .box{border-color:rgba(244,242,238,.5)}
+.corto .check+.err{margin-top:-6px}
+.corto #err-general{margin:0 0 16px}
+.corto .legal-note{margin:16px 0 0;color:#a3a29c}
+.corto .pack-chip{margin:0 0 20px}
+.corto .pack-chip-remove{min-width:32px;min-height:32px}
+.corto-ok .q:focus{outline:none}
+.corto-ok .btn-lime{margin-top:8px}
+.corto .u{color:var(--fg);border-bottom:1px solid var(--accent)}
+@media (max-width:960px){
+  .corto{display:block;padding:24px 20px 56px}
+  .corto-intro .title{max-width:none;font-size:clamp(36px,10vw,48px)}
+  .corto-intro .sub{margin-bottom:24px}
+  /* En móvil el formulario va antes que la explicación de los pasos */
+  .corto-pasos{display:none}
+  .corto-panel{padding:0;border:0;background:none}
+  .pagina-corta .footer{padding-bottom:40px}
+}

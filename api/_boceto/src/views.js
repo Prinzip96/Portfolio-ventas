@@ -159,13 +159,13 @@ document.addEventListener('keydown',e=>{
 function privacidad() {
   return page({ title: 'Privacidad del boceto · Estudio Jota', body: `<main class="legal"><span class="label">Legal</span><h1 class="section-title">Privacidad del <em>boceto</em></h1>
 <p><b>Quién:</b> ${esc(C.ESTUDIO_TITULAR)} (${esc(C.ESTUDIO_NOMBRE)}). Contacto: <a href="mailto:${esc(C.CONTACTO_EMAIL)}">${esc(C.CONTACTO_EMAIL)}</a>.</p>
-<p><b>Qué datos:</b> tu nombre, tu correo, tu teléfono si lo pones, lo que me cuentas de tu negocio y las imágenes que subas (logo y fotos).</p>
+<p><b>Qué datos:</b> tu nombre, tu correo, tu teléfono si lo pones, lo que me cuentas de tu negocio y las imágenes que me mandes (logo y fotos).</p>
 <p><b>Para qué:</b> prepararte el boceto, mandártelo y contestarte. Nada más. No se los paso a nadie ni uso tus fotos para otra cosa.</p>
 <p><b>Por qué puedo:</b> porque me das tu permiso al marcar la casilla antes de enviar.</p>
 <p><b>Dónde:</b> en el servidor donde funciona esta página y en mi correo, donde me llega tu encargo.</p>
 <p><b>Cuánto tiempo:</b> mientras hablamos de tu proyecto. Si no seguimos adelante, lo borro todo, imágenes incluidas.</p>
 <p><b>Tus derechos:</b> puedes pedirme verlos, corregirlos o borrarlos, o retirar el permiso, escribiéndome a ${esc(C.CONTACTO_EMAIL)}. Si crees que no los trato bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<p><b>Sin cookies:</b> esta página no usa cookies. Solo guarda tus respuestas en tu navegador para que no las pierdas si recargas.</p>
+<p><b>Sin cookies:</b> esta página no usa cookies. Solo guarda tus respuestas en tu navegador para que no las pierdas si recargas, y se borran al enviar o al cerrar la pestaña.</p>
 <p><a class="btn-line" href="${B}/">Volver <span class="arr">→</span></a> <a class="btn-line" href="${esc(W)}/privacidad">Privacidad de la web <span class="arr">↗</span></a></p></main>` });
 }
 
@@ -209,7 +209,7 @@ function adminList(briefs, { estado, q, counts }) {
 <span class="b-date">${esc(fecha(b.creado))}</span>
 <span class="b-main"><b>${esc(b.negocio.nombre)}</b><small>${esc(Br.tipoLabel(b))} · ${esc(b.negocio.sector || 'Sin sector')} · ${esc(b.negocio.ciudad)}</small></span>
 <span class="b-who">${esc(b.contacto.nombre)}<small>${esc(b.contacto.email)}</small></span>
-<span class="b-meta">${sw(b.estilo.colores)}<small>${b.archivos.length} img · ${esc(origenLabel(b.origen))}</small></span>
+<span class="b-meta">${b.corto ? '' : sw(b.estilo.colores)}<small>${b.archivos.length} img · ${esc(origenLabel(b.origen))}</small></span>
 ${pill(b.estado)}</a></li>`).join('') || '<li class="empty">No hay briefs aquí todavía.</li>'}</ul>
 </main>`);
 }

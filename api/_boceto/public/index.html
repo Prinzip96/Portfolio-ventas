@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boceto web gratis para tu negocio · Estudio Jota (Málaga)</title>
-<meta name="description" content="Pide gratis el boceto de tu web: me cuentas tu negocio, tus colores y tu estilo, y te lo mando a tu correo __PLAZO__. Sin compromiso. Diseño web en Málaga.">
+<meta name="description" content="Pide gratis el boceto de tu web: me dices tu negocio y te lo mando a tu correo __PLAZO__. Sin compromiso. Diseño web en Málaga.">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.estudiojota.es/boceto">
@@ -28,8 +28,9 @@
  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.estudiojota.es/"},{"@type":"ListItem","position":2,"name":"Boceto gratis","item":"https://www.estudiojota.es/boceto"}]}]}
 </script>
 <link rel="stylesheet" href="__BASE__/css/app.css?v=__V__">
+<link rel="stylesheet" href="__BASE__/css/corto.css?v=__V__">
 </head>
-<body class="builder">
+<body class="pagina-corta">
 <!--icon-sprite:start-->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false"><defs>
     <symbol id="icon-clock" viewBox="0 0 12 12"><g shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="6"/><rect x="10" y="3" width="1" height="6"/><rect x="2" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="3" y="10" width="6" height="1"/><rect x="6" y="4" width="1" height="3"/><rect x="7" y="6" width="2" height="1"/></g></symbol>
@@ -45,7 +46,6 @@
 <!--icon-sprite:end-->
 
 <div class="grain" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true"><span id="bar"></span></div>
 
 <header class="nav" id="nav">
   <a class="nav-logo" href="__WEB__">Estudio Jota</a>
@@ -58,162 +58,61 @@
   <a class="nav-cta" href="mailto:__CONTACTO__">Escríbeme <span class="arr icon"><svg width="18" height="18"><use href="#icon-arrow-right"/></svg></span></a>
 </header>
 
-<main class="app" id="app">
-  <section class="stage" id="stage" aria-label="Muestra rápida de colores y estilo">
-    <div class="stage-bar">
-      <span class="status">Muestra rápida</span>
-      <div class="seg" role="tablist" aria-label="Ver en">
-        <button type="button" class="on" data-device="desktop" role="tab" aria-selected="true">Escritorio</button>
-        <button type="button" data-device="mobile" role="tab" aria-selected="false">Móvil</button>
-      </div>
-      <button type="button" class="stage-toggle" id="stageToggle" aria-expanded="false" aria-controls="screens">Ver</button>
-    </div>
-    <div class="screens" id="screens" data-device="desktop">
-      <div class="frame-d">
-        <div class="chrome"><span></span><span></span><span></span><b id="url">tunegocio.es</b></div>
-        <div class="scroll" id="pd" tabindex="0" aria-label="Muestra en escritorio"></div>
-      </div>
-      <div class="frame-m">
-        <div class="notch"></div>
-        <div class="scroll" id="pm" tabindex="0" aria-label="Muestra en móvil"></div>
-      </div>
-      <span class="tag-boceto" aria-hidden="true">Muestra</span>
-      <span class="note" id="note" aria-hidden="true">tus colores, aquí <span class="icon"><svg width="18" height="18"><use href="#icon-arrow-down"/></svg></span></span>
-    </div>
-    <p class="stage-note"><b>Es solo una muestra</b> con tus colores y tu estilo. Tu boceto de verdad lo diseño yo, a mano, y te llega __PLAZO__.</p>
+<main class="corto">
+  <section class="corto-intro">
+    <span class="label">Boceto gratis · Sin compromiso</span>
+    <h1 class="title">Mira tu web <em>antes</em> de pagarla.</h1>
+    <p class="sub">Dime cómo se llama tu negocio y dónde está. Te diseño un boceto a mano y te lo mando a tu correo __PLAZO__.</p>
+    <ol class="corto-pasos">
+      <li><b>Me escribes.</b> Se rellena en un minuto.</li>
+      <li><b>Te mando el boceto.</b> Gratis, hecho para tu negocio.</li>
+      <li><b>Decides.</b> Si te gusta, te doy un precio cerrado, desde 250 € + IVA. Si no, no pagas nada.</li>
+    </ol>
   </section>
 
-  <section class="panel" id="panel">
-    <div class="panel-top">
-      <button type="button" class="prev" id="back"><span class="icon"><svg width="18" height="18"><use href="#icon-arrow-left"/></svg></span> Atrás</button>
-      <span class="count" id="stepCount" aria-live="polite">01 / 06</span>
-    </div>
-    <div class="hair"><span id="hair"></span></div>
+  <section class="corto-panel" aria-label="Pide tu boceto">
+    <form id="f" novalidate>
+      <p class="pack-chip" id="packChip" hidden><span class="pack-chip-label">Pack elegido:</span> <span class="pack-chip-value" id="packValue"></span>
+        <button type="button" class="pack-chip-remove" id="packRemove" aria-label="Quitar pack"><span class="icon"><svg width="18" height="18"><use href="#icon-close"/></svg></span></button></p>
 
-    <form id="f" novalidate autocomplete="on">
-      <div class="step" data-step="1">
-        <span class="label">Boceto a medida · Sin compromiso</span>
-        <h1 class="title">Cuéntame tu web. Te hago el <em>boceto</em>.</h1>
-        <p class="sub">Seis preguntas cortas. Con lo que me cuentes, diseño tu boceto a mano y te lo mando a tu correo __PLAZO__.</p>
-        <div class="pack-chip" id="packChip" hidden>
-          <span class="pack-chip-label">Pack elegido:</span>
-          <span class="pack-chip-value" id="packValue"></span>
-          <button type="button" class="pack-chip-remove" id="packRemove" aria-label="Quitar pack"><span class="icon" style="width:16px;height:16px"><svg width="18" height="18"><use href="#icon-close"/></svg></span></button>
-        </div>
-        <span class="tag">Pregunta 01</span>
-        <h2 class="q">¿Qué necesitas?</h2>
-        <fieldset class="picks">
-          <legend class="sr">Tipo de proyecto</legend>
-          <label class="pick"><input type="radio" name="tipo" value="wordpress" checked>
-            <span class="pick-name">Web en WordPress</span><span class="pick-desc">Para cambiar tú mismo textos y fotos cuando quieras.</span><span class="pick-stat">Editable</span></label>
-          <label class="pick"><input type="radio" name="tipo" value="medida">
-            <span class="pick-name">Web a medida</span><span class="pick-desc">Diseño y código propios. Rápida y sin plantillas.</span><span class="pick-stat">Código propio</span></label>
-          <label class="pick"><input type="radio" name="tipo" value="app">
-            <span class="pick-name">App web</span><span class="pick-desc">Algo para el día a día: reservas, clientes, avisos…</span><span class="pick-stat">A medida</span></label>
-        </fieldset>
-      </div>
+      <label class="campo" for="cnombre">Tu nombre</label>
+      <input id="cnombre" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-describedby="err-nombre" required>
+      <p class="err" id="err-nombre"></p>
 
-      <div class="step" data-step="2" hidden>
-        <span class="tag">Pregunta 02</span>
-        <h2 class="q">Háblame de tu <em>negocio</em>.</h2>
-        <p class="sub">Con esto ya sé para quién diseño.</p>
-        <label class="field"><span>Nombre del negocio</span>
-          <input id="nombre" name="nombre" type="text" maxlength="40" placeholder="Casa Lola" autocomplete="organization" required></label>
-        <p class="err" id="err-negocio"></p>
-        <label class="field"><span>¿A qué te dedicas?</span>
-          <input id="sector" name="sector" type="text" maxlength="40" placeholder="Restaurante, clínica, gimnasio…"></label>
-        <div class="chips" id="chips" aria-label="Sectores habituales">
-          <button type="button">Restaurante</button><button type="button">Clínica</button><button type="button">Peluquería</button><button type="button">Gimnasio</button><button type="button">Tienda</button><button type="button">Hotel</button><button type="button">Asesoría</button><button type="button">Reformas</button>
-        </div>
-        <label class="field field-gap"><span>Ciudad o pueblo</span>
-          <input id="ciudad" name="ciudad" type="text" maxlength="60" placeholder="Málaga" autocomplete="address-level2" required></label>
-        <p class="err" id="err-ciudad"></p>
-        <label class="field"><span>Instagram o web actual · si tienes</span>
-          <input id="enlace" name="enlace" type="text" maxlength="200" placeholder="@tunegocio o tunegocio.es" autocapitalize="off" spellcheck="false"></label>
-      </div>
+      <label class="campo" for="negocio">Nombre del negocio</label>
+      <input id="negocio" type="text" maxlength="40" autocomplete="organization" aria-describedby="err-negocio" required>
+      <p class="err" id="err-negocio"></p>
 
-      <div class="step" data-step="3" hidden>
-        <span class="tag">Pregunta 03</span>
-        <h2 class="q">¿Qué <em>colores</em> y qué estilo?</h2>
-        <p class="sub">Toca y mira la muestra de al lado. Es orientativa: el boceto de verdad lo hago a mano.</p>
-        <fieldset class="group"><legend>Paleta</legend><div class="palettes" id="palettes"></div></fieldset>
-        <fieldset class="group">
-          <legend>O los tuyos</legend>
-          <div class="pickers">
-            <label class="picker"><input type="color" id="c1" value="#0f4c5c"><span><b>Principal</b><code id="c1t">#0F4C5C</code></span></label>
-            <label class="picker"><input type="color" id="c2" value="#f28c38"><span><b>Acento</b><code id="c2t">#F28C38</code></span></label>
-          </div>
-          <div class="seg seg-wide" id="fondo" role="radiogroup" aria-label="Fondo">
-            <button type="button" data-v="claro" role="radio">Fondo claro</button><button type="button" data-v="crema" role="radio">Crema</button><button type="button" data-v="oscuro" role="radio">Oscuro</button>
-          </div>
-          <p class="hint" id="contrastHint" hidden>Con un color principal más oscuro, el texto de los botones se leerá mejor.</p>
-        </fieldset>
-        <fieldset class="group"><legend>Letra</legend><div class="cards" id="fonts"></div></fieldset>
-        <fieldset class="group"><legend>Estilo</legend><div class="cards cards-3" id="styles"></div></fieldset>
-        <fieldset class="group"><legend>¿Cómo quieres que se sienta? · hasta 3</legend><div class="chips chips-check" id="ambiente"></div></fieldset>
-        <label class="field"><span>Webs o cuentas que te gustan · opcional</span>
-          <textarea id="referencias" name="referencias" rows="2" maxlength="1000" placeholder="Enlaces, o qué te gusta de ellas. También lo que no quieres."></textarea></label>
-      </div>
+      <label class="campo" for="ciudad">Ciudad o pueblo</label>
+      <input id="ciudad" type="text" maxlength="60" autocomplete="address-level2" aria-describedby="err-ciudad" required>
+      <p class="err" id="err-ciudad"></p>
 
-      <div class="step" data-step="4" hidden>
-        <span class="tag">Pregunta 04</span>
-        <h2 class="q">¿Qué <em>secciones</em> y para qué?</h2>
-        <p class="sub">Marca las que necesites. La portada va siempre.</p>
-        <fieldset class="sections" id="sections"><legend class="sr">Secciones</legend></fieldset>
-        <label class="field field-gap"><span>¿Alguna más? · opcional</span>
-          <input id="otras" name="otras" type="text" maxlength="200" placeholder="Tienda, blog, preguntas frecuentes…"></label>
-        <fieldset class="group"><legend>¿Qué quieres conseguir con la web?</legend><div class="chips chips-check" id="objetivos"></div></fieldset>
-        <label class="field"><span>Cuéntame más · opcional</span>
-          <textarea id="detalle" name="detalle" rows="3" maxlength="1500" placeholder="Qué te falla hoy, qué te gustaría que pasara, a quién quieres llegar…"></textarea></label>
-      </div>
+      <label class="campo" for="cemail">Tu correo</label>
+      <input id="cemail" type="email" maxlength="120" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="err-email" required>
+      <p class="err" id="err-email"></p>
 
-      <div class="step" data-step="5" hidden>
-        <span class="tag">Pregunta 05 · Opcional</span>
-        <h2 class="q">¿Tienes <em>logo</em> y fotos?</h2>
-        <p class="sub">Me ayudan a que el boceto se parezca a ti desde el principio. Si no tienes, lo dejo preparado para ponerlas después.</p>
-        <div class="drop" id="dropLogo">
-          <input type="file" id="logo" accept="image/jpeg,image/png,image/webp,image/svg+xml,.svg" class="sr">
-          <label for="logo" class="drop-zone"><span class="drop-t">Tu <em>logo</em></span><span class="drop-s">Una imagen · JPG, PNG, WebP o SVG</span><span class="drop-b">Elegir archivo</span></label>
-          <ul class="thumbs-up" id="logoList"></ul>
-        </div>
-        <div class="drop" id="dropFotos">
-          <input type="file" id="fotos" accept="image/jpeg,image/png,image/webp" multiple class="sr">
-          <label for="fotos" class="drop-zone"><span class="drop-t">Fotos del <em>negocio</em></span><span class="drop-s">Hasta 4 · JPG, PNG o WebP · del local, del producto, del trabajo</span><span class="drop-b">Elegir fotos</span></label>
-          <ul class="thumbs-up" id="fotoList"></ul>
-        </div>
-        <p class="err" id="err-archivos" role="alert"></p>
-        <p class="legal-note">Hasta __MAX_MB__ MB cada imagen. Solo las uso para tu boceto.</p>
-      </div>
+      <label class="campo" for="ctel">WhatsApp <small>opcional</small></label>
+      <input id="ctel" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" aria-describedby="err-telefono">
+      <p class="err" id="err-telefono"></p>
 
-      <div class="step" data-step="6" hidden>
-        <span class="tag">Último paso</span>
-        <h2 class="q">¿A qué correo te <em>escribo</em>?</h2>
-        <p class="sum" id="recap"></p>
-        <label class="field"><span>Tu nombre</span><input id="cnombre" name="cnombre" type="text" maxlength="80" autocomplete="name" placeholder="Lola" required></label>
-        <p class="err" id="err-nombre"></p>
-        <label class="field"><span>Tu correo</span><input id="cemail" name="cemail" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="tu@email.com" required></label>
-        <p class="err" id="err-email"></p>
-        <label class="field"><span>Teléfono · opcional</span><input id="ctel" name="ctel" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="Si prefieres WhatsApp"></label>
-        <p class="err" id="err-telefono"></p>
-        <div class="trap" aria-hidden="true"><label>Web <input name="web" tabindex="-1" autocomplete="off"></label></div>
-        <label class="check"><input type="checkbox" id="priv"><span class="box" aria-hidden="true"></span><span>He leído y acepto la <a href="__BASE__/privacidad" target="_blank">privacidad</a>.</span></label>
-        <p class="err" id="err-privacidad"></p>
-        <p class="legal-note">Responsable: Jaime Sánchez (Estudio Jota). Uso tus datos y tus imágenes solo para prepararte el boceto y contestarte. No se los paso a nadie y puedes pedirme que los borre cuando quieras.</p>
-        <p class="err" id="err-general" role="alert"></p>
-        <button class="btn-lime btn-big" type="submit" id="send"><span>Pedir mi boceto</span><span class="arr icon"><svg width="18" height="18"><use href="#icon-arrow-right"/></svg></span></button>
-      </div>
+      <label class="campo" for="detalle">Cuéntame algo más <small>opcional</small></label>
+      <textarea id="detalle" rows="3" maxlength="1500" placeholder="A qué te dedicas, tu Instagram o tu web actual…"></textarea>
+
+      <div class="trap" aria-hidden="true"><label>Web <input name="web" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" id="priv" aria-describedby="err-privacidad"><span class="box" aria-hidden="true"></span><span>He leído y acepto la <a href="__BASE__/privacidad" target="_blank" rel="noopener">privacidad</a>.</span></label>
+      <p class="err" id="err-privacidad"></p>
+      <p class="err" id="err-general" role="alert"></p>
+      <button class="btn-lime btn-big" type="submit" id="send"><span>Pedir mi boceto gratis</span><span class="arr icon"><svg width="18" height="18"><use href="#icon-arrow-right"/></svg></span></button>
+      <p class="legal-note">Responsable: Jaime Sánchez (Estudio Jota). Uso tus datos solo para prepararte el boceto y contestarte. No se los paso a nadie y puedes pedirme que los borre cuando quieras.</p>
+      <noscript><p>Para usar el formulario hace falta JavaScript. También puedes escribirme a <a href="mailto:__CONTACTO__">__CONTACTO__</a>.</p></noscript>
     </form>
 
-    <div class="done" id="done" hidden>
+    <div class="corto-ok" id="done" hidden>
       <span class="tag">Recibido</span>
-      <h2 class="q">Te preparo tu boceto <em>a mano</em>.</h2>
-      <p class="sum">Me ha llegado todo. Lo diseño yo y te lo mando a <b id="doneEmail"></b> __PLAZO__.</p>
-      <p class="sub">Si se te ocurre algo más, escríbeme a <a class="u" href="mailto:__CONTACTO__">__CONTACTO__</a>.</p>
-      <div class="done-actions"><a class="btn-lime" href="__WEB__/trabajos">Mientras, mira mis trabajos <span class="arr icon"><svg width="18" height="18"><use href="#icon-arrow-right"/></svg></span></a><button class="btn-line" type="button" id="again">Pedir otro <span class="arr"><span class="icon" style="display:inline-block;transform:rotate(270deg)"><svg width="18" height="18"><use href="#icon-arrow-right"/></svg></span></span></button></div>
-    </div>
-
-    <div class="panel-foot" id="nav-steps">
-      <button type="button" class="btn-lime" id="next"><span id="nextLabel">Siguiente</span><span class="arr icon"><svg width="18" height="18"><use href="#icon-arrow-right"/></svg></span></button>
+      <h2 class="q" tabindex="-1">Me pongo con tu <em>boceto</em>.</h2>
+      <p class="sub">Te lo mando a <b id="doneEmail"></b> __PLAZO__. Si no lo ves, mira en spam.</p>
+      <p class="sub">¿Tienes logo o fotos? Mándamelos a <a class="u" href="mailto:__CONTACTO__">__CONTACTO__</a> y los uso.</p>
+      <a class="btn-lime" href="__WEB__/trabajos">Ver mis trabajos <span class="arr icon"><svg width="18" height="18"><use href="#icon-arrow-right"/></svg></span></a>
     </div>
   </section>
 </main>
@@ -226,9 +125,6 @@
   <p class="footer-year">© 2026 Estudio Jota</p>
 </footer>
 <script>(()=>{const nav=document.getElementById("nav");if(!nav)return;const btn=nav.querySelector(".nav-toggle");const links=nav.querySelector(".nav-links");if(!btn||!links)return;const setOpen=(open)=>{nav.classList.toggle("is-open",open);document.body.classList.toggle("nav-open",open);btn.setAttribute("aria-expanded",open?"true":"false");btn.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú")};btn.addEventListener("click",()=>setOpen(!nav.classList.contains("is-open")));links.querySelectorAll("a").forEach((a)=>a.addEventListener("click",()=>setOpen(false)));addEventListener("keydown",(e)=>{if(e.key==="Escape")setOpen(false)})})();</script>
-<script>(()=>{const stage=document.getElementById("stage");const btn=document.getElementById("stageToggle");const mq=window.matchMedia("(max-width:960px)");const setExpanded=(open)=>{if(!stage||!btn)return;stage.classList.toggle("is-expanded",open);btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?"Cerrar":"Ver"};const auto=()=>{if(!stage||!btn)return;if(!mq.matches){stage.classList.remove("is-expanded");btn.setAttribute("aria-expanded","false");btn.textContent="Ver";return}setExpanded(document.body.dataset.step==="3")};if(btn)btn.addEventListener("click",()=>setExpanded(!stage.classList.contains("is-expanded")));if(window.MutationObserver)new MutationObserver(auto).observe(document.body,{attributes:true,attributeFilter:["data-step"]});if(mq.addEventListener)mq.addEventListener("change",auto);else if(mq.addListener)mq.addListener(auto);auto();const vv=window.visualViewport;const syncKb=()=>{if(!vv)return;const inset=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty("--kb",inset+"px");const el=document.activeElement;if(el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA")){try{el.scrollIntoView({block:"center",behavior:"auto"})}catch(e){}}};if(vv){vv.addEventListener("resize",syncKb);vv.addEventListener("scroll",syncKb)}document.addEventListener("focusin",e=>{if(e.target&&e.target.matches&&e.target.matches("input,textarea"))setTimeout(syncKb,250)});document.addEventListener("focusout",()=>{document.documentElement.style.setProperty("--kb","0px")})})();</script>
-<script src="__BASE__/js/mockup.js?v=__V__"></script>
-<script src="__BASE__/js/opciones.js?v=__V__"></script>
-<script src="__BASE__/js/app.js?v=__V__"></script>
+<script src="__BASE__/js/formulario.js?v=__V__"></script>
 </body>
 </html>

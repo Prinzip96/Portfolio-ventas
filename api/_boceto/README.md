@@ -2,16 +2,11 @@
 
 > **Publicado en `www.estudiojota.es/boceto`, dentro del proyecto de Vercel de la web.** La función `api/boceto.js` sirve esta app; las *rewrites* de `vercel.json` le mandan `/boceto` y `/boceto/*`. Los briefs, las imágenes y los bocetos se guardan en un Blob privado de Vercel (`BLOB_READ_WRITE_TOKEN`); en local, sin Blob, en `DATA_DIR`. Los correos salen por el SMTP de Resend con `RESEND_API_KEY`. En Vercel el recuento de pasos solo queda en los logs de la función, y el boceto que se sube desde el panel admite como mucho 4 MB por archivo.
 
-Formulario para captar clientes con la cara de estudiojota.es. El visitante cuenta lo que quiere en 6 pasos y **el boceto se diseña a mano** después:
+Formulario corto, en una sola pantalla: nombre, negocio, ciudad, correo y privacidad; WhatsApp y comentario son opcionales. **El boceto se diseña a mano** después. Los colores, el logo y las fotos se piden al contestar.
 
-1. **Qué necesita**: web en WordPress, web a medida (código) o app web.
-2. **Negocio**: nombre, sector, ciudad, Instagram o web actual (si tiene).
-3. **Colores y estilo**: paleta o colores propios, fondo, letra, estilo, cómo quiere que se sienta (hasta 3) y referencias.
-4. **Secciones y objetivo**: secciones, otras que quiera, qué quiere conseguir y más detalles.
-5. **Logo y fotos** (opcional): 1 logo + hasta 4 fotos, solo imágenes, comprobadas en el servidor.
-6. **Contacto** + casilla de privacidad.
+El brief se guarda con `corto: true`, y en el correo y el panel sale «Estilo y secciones: Sin elegir». El servidor sigue leyendo los briefs antiguos de 6 pasos.
 
-Mientras responde ve una **muestra rápida** con sus colores y su estilo (en escritorio y móvil), con un aviso fijo: «Es solo una muestra… Tu boceto de verdad lo diseño yo, a mano, y te llega en menos de 24 h».
+En `public/index.html` no hay barra fija abajo ni código que recoloque la página con el teclado: eso escondía el campo en el móvil y no dejaba escribir. Mejor no volver a ponerlo.
 
 ## El flujo
 
@@ -52,12 +47,11 @@ Otros comandos:
 
 ```bash
 npm run dev     # se reinicia al cambiar código
-npm test        # prueba completa con navegador (bajo /boceto): 6 pasos con imágenes, aviso, panel, publicar,
-                # exportar, móvil, embudo y acuse; capturas en shots/ y vídeo demo.mp4
+node tests/formulario.js  # prueba con navegador: móvil con teclado, errores, envío, correos y panel
 npm run stats   # embudo de los últimos 30 días: visitas por paso, envíos y origen
 ```
 
-Para `npm test` hace falta el navegador de Playwright la primera vez: `npx playwright install chromium`. La prueba usa carpetas temporales; no toca `data/`.
+Para la prueba hace falta el navegador de Playwright la primera vez: `npx playwright install chromium`. La prueba usa carpetas temporales; no toca `data/`.
 
 ## Panel privado (`/admin/briefs`)
 
@@ -72,7 +66,7 @@ Seguridad: contraseña por HTTP Basic (comparación en tiempo constante, 20 fall
 
 | Pieza | Archivo |
 |---|---|
-| Formulario (6 pasos, muestra en directo, subida de imágenes con progreso, guardado en el navegador por si recarga) | `public/index.html`, `public/js/app.js`, `public/css/app.css` |
+| Formulario corto | `public/index.html`, `public/js/formulario.js`, `public/css/corto.css` |
 | Muestra rápida (SVG en el navegador con los colores y el estilo elegidos) | `public/js/mockup.js` |
 | Opciones compartidas (ambientes, objetivos, estados) | `public/js/opciones.js` |
 | Servidor: valida, guarda y avisa | `src/server.js` |

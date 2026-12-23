@@ -16,6 +16,8 @@ function normalize(body) {
   const validPacks = ['escaparate', 'negocio', 'reservas', 'tienda'];
   const pack = validPacks.includes(String(body.pack || '').toLowerCase()) ? body.pack.toLowerCase() : undefined;
   return {
+    // Formulario corto: no pregunta colores, letra ni secciones (lo guardado ahí son valores por defecto)
+    ...(b.corto === true ? { corto: true } : {}),
     proyecto: { tipo: cfg.tipo },
     negocio: { nombre: cfg.nombre, sector: cfg.sector, ciudad: line(b.ciudad, 60), enlace: line(b.enlace, 200) },
     estilo: {
@@ -73,9 +75,16 @@ function secciones(b) {
     ['Contenido', [['Secciones', ['Portada', ...(r.secciones === 'Solo portada' ? [] : [r.secciones])].join(', ') + (b.contenido.otras ? `, ${b.contenido.otras}` : '')], ['Quiere conseguir', b.contenido.objetivos.map(objetivoLabel).join(', ') || '—'], ['Más detalles', b.contenido.detalle || '—']]],
     ['Contacto', [['Nombre', b.contacto.nombre], ['Correo', b.contacto.email], ['Teléfono', b.contacto.telefono || '—'], ...(b.contacto.mensaje ? [['Mensaje', b.contacto.mensaje]] : [])]]
   ];
+  if (b.corto) {
+    return [
+      ...(b.pack ? [['Proyecto', [['Pack elegido', packLabels[b.pack] || b.pack]]]] : []),
+      ['Negocio', [['Nombre', b.negocio.nombre], ['Ciudad', b.negocio.ciudad], ['Más detalles', b.contenido.detalle || '—'], ['Estilo y secciones', 'Sin elegir']]],
+      rows[rows.length - 1]
+    ];
+  }
   return rows;
 }
-function tipoLabel(b) { return Mockup.TIPOS[b.proyecto.tipo] ? Mockup.TIPOS[b.proyecto.tipo].label : b.proyecto.tipo; }
+function tipoLabel(b) { if (b.corto) return 'Boceto web'; return Mockup.TIPOS[b.proyecto.tipo] ? Mockup.TIPOS[b.proyecto.tipo].label : b.proyecto.tipo; }
 function texto(b) {
   return secciones(b).map(([t, rows]) => `${t.toUpperCase()}\n` + rows.map(([k, v]) => `  ${k}: ${v}`).join('\n')).join('\n\n');
 }

@@ -371,3 +371,7 @@ html.cap.cap-rest .nav, html.cap.cap-rest .mail-float, html.cap.cap-rest .progre
 /* Del blog (home): enlaces con tamaño de título */
 .blog-links li a { font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; }
 .blog-links .section-title { font-size: clamp(36px, 6vw, 88px); }
+
+/* WhatsApp en la portada */
+.hero-wa { flex-basis: 100%; grid-column: 1 / -1; margin: 0; font-size: 15px; color: #b4b3ad; }
+.hero-wa a { display: inline-block; padding: 8px 0; color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }

@@ -67,7 +67,7 @@
     const e = revisar(); pintar(e);
     if (Object.keys(e).length) return;
     enviando = true; btn.disabled = true; texto.textContent = 'Enviando…';
-    const FALLO = 'No se ha podido enviar. Tus datos siguen aquí: inténtalo otra vez o escríbeme a hola@estudiojota.es.';
+    const FALLO = 'No se ha podido enviar. Tus datos siguen aquí: inténtalo otra vez o escríbeme por WhatsApp al 640 701 607.';
     const corte = new AbortController(), t = setTimeout(() => corte.abort(), 45000);
     try {
       const r = await fetch(BASE + '/api/briefs', {

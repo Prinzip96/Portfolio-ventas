@@ -37,3 +37,5 @@ html{scroll-padding-top:calc(var(--navh) + 24px)}
   .corto-panel{padding:0;border:0;background:none}
   .pagina-corta .footer{padding-bottom:40px}
 }
+.corto-wa{margin:18px 0 0;text-align:center;color:#b4b3ad}
+.corto-wa a{display:inline-block;padding:6px 0}

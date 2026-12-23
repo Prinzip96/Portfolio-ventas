@@ -489,3 +489,27 @@ html.j-flat .jstage-anchor {
     gap: 8px 16px;
   }
 }
+
+/* Portada: WhatsApp solo en móvil (en escritorio empuja el titular bajo el menú) y ciudad visible sobre el titular */
+@media (min-width: 761px) {
+  .hero-wa { display: none; }
+}
+@media (max-width: 760px) {
+  .hero-title > .sr-only {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 0 10px;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+    font-family: var(--font-ui, Inter, sans-serif);
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: #b4b3ad;
+  }
+}
+@media (max-width: 760px) { .hero-dot { display: none; } }

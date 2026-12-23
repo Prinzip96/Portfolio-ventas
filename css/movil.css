@@ -513,3 +513,8 @@ html.j-flat .jstage-anchor {
   }
 }
 @media (max-width: 760px) { .hero-dot { display: none; } }
+
+/* La franja de garantías ocupa todo el ancho en móvil (antes, media pantalla) */
+@media (max-width: 760px) {
+  .hero-meta .trust-strip { grid-column: 1 / -1; }
+}

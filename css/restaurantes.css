@@ -1,0 +1,48 @@
+/* Web para restaurantes · carta de ejemplo */
+.rt-hero { display: grid; gap: 48px clamp(40px, 7vw, 120px); align-items: center; padding: calc(clamp(36px, 5vw, 64px) + 72px) var(--pad) clamp(64px, 8vw, 110px); border-bottom: 1px solid var(--line); }
+.rt-hero > * { min-width: 0; }
+.rt-hero h1 { max-width: 12ch; margin-bottom: 28px; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.rt-precio { margin-top: 28px; color: #b4b3ad; }
+.rt-demo { justify-self: center; width: 100%; max-width: 360px; }
+.rt-cambio { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 20px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; }
+.rt-cambio button { min-height: 44px; border-radius: 999px; font-size: 15px; color: #b4b3ad; }
+.rt-cambio button[aria-pressed="true"] { background: var(--fg); color: #0a0a0a; }
+.rt-movil { position: relative; height: 600px; overflow: hidden; border: 9px solid #26262a; border-radius: 40px; background: #fff; color: #14202b; }
+.rt-web { display: flex; flex-direction: column; height: 100%; }
+.rt-cab { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 18px 18px 16px; background: #0f3b57; color: #fff; }
+.rt-nombre { font-family: var(--serif); font-size: 30px; line-height: 1.1; }
+.rt-cab button { min-width: 44px; min-height: 44px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 10px; font-size: 14px; font-weight: 500; }
+.rt-hora { grid-column: 1 / -1; font-size: 14px; }
+.rt-filtros { display: flex; gap: 8px; padding: 12px 18px; border-bottom: 1px solid #dbe3e8; }
+.rt-filtros button { min-height: 44px; padding: 0 14px; border: 1px solid #7d909d; border-radius: 999px; font-size: 14px; }
+.rt-filtros button[aria-pressed="true"] { background: #0f3b57; border-color: #0f3b57; color: #fff; }
+.rt-carta { flex: 1; overflow-y: auto; padding: 0 18px; }
+.rt-carta li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid #e6ecef; font-size: 16px; line-height: 1.35; }
+.rt-carta b { font-weight: 500; }
+.rt-carta span { font-variant-numeric: tabular-nums; }
+.rt-carta small { grid-column: 1 / -1; font-size: 13px; color: #52636f; }
+.rt-pie { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 18px 18px; border-top: 1px solid #dbe3e8; text-align: center; font-size: 15px; font-weight: 500; }
+.rt-pie span { padding: 12px; border: 1px solid #0f3b57; border-radius: 10px; color: #0f3b57; }
+.rt-pie span:last-child { background: #0f3b57; color: #fff; }
+.rt-pdf { position: absolute; inset: 0; display: none; background: #54565a; }
+.rt-movil[data-vista="pdf"] .rt-pdf { display: block; }
+.rt-movil[data-vista="pdf"] .rt-web { visibility: hidden; }
+.rt-pdf-bar { padding: 18px; background: #323438; color: #fff; font-size: 13px; }
+.rt-hoja { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; width: 78%; margin: 60px auto 0; padding: 16px 14px; background: #fff; font-size: 5px; line-height: 1.5; }
+.rt-hoja > b { grid-column: 1 / -1; text-align: center; font-size: 9px; }
+.rt-hoja i { font-style: normal; font-weight: 700; }
+.rt-hoja p { display: flex; justify-content: space-between; }
+.rt-nota { margin-top: 16px; font-size: 14px; line-height: 1.5; color: #a3a29c; text-align: center; }
+.rt-lista { display: grid; gap: 0 clamp(32px, 6vw, 96px); margin: 0; }
+.rt-lista div { padding: 20px 0; border-top: 1px solid var(--line); }
+.rt-lista dt { margin-bottom: 4px; font-size: 18px; font-weight: 500; }
+.rt-lista dd { max-width: 52ch; margin: 0; line-height: 1.6; color: #b4b3ad; }
+.rt-precios { display: grid; gap: 48px clamp(32px, 6vw, 96px); }
+.rt-precios h3 { font-size: 18px; font-weight: 500; }
+.rt-num { margin: 8px 0 12px !important; font-family: var(--serif); font-size: 60px; line-height: 1.1; }
+.rt-num span { font-family: var(--sans); font-size: 15px; color: #b4b3ad; }
+.rt-precios p:not(.rt-num) { max-width: 46ch; margin-bottom: 22px; line-height: 1.6; color: #b4b3ad; }
+.rt-a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 760px) { .rt-lista, .rt-precios { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .rt-hero { grid-template-columns: 1.3fr 1fr; } }
+.rt-hero .sv-link, .rt-precios .sv-link { color: var(--fg); }

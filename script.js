@@ -351,9 +351,7 @@
     const heroVisible = heroEl ? heroEl.getBoundingClientRect().bottom > 100 : false;
     const cookieVisible = cookieBar ? !cookieBar.hidden : false;
     const finalVisible = finalCta ? finalCta.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
-    const demo = document.getElementById("pruebalas")?.getBoundingClientRect();
-    const demoVisible = demo ? demo.top < window.innerHeight * 0.8 && demo.bottom > window.innerHeight * 0.4 : false;
-    const shouldShow = !heroVisible && !cookieVisible && !finalVisible && !demoVisible;
+    const shouldShow = !heroVisible && !cookieVisible && !finalVisible;
     stickyCta.hidden = !shouldShow;
     document.body.classList.toggle("has-sticky-cta", shouldShow);
   };
